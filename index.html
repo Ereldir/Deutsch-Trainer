@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Präpositionen Trainer: Seite 1–8</title>
+<meta name="description" content="Deutsche Verben und Adjektive mit Präposition und Kasus üben.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Deutsch">
+<meta name="theme-color" content="#f4f4f8">
+<style>
+@font-face { font-family: "Bricolage Grotesque"; font-weight: 200 800; font-style: normal; font-display: swap; src: url(fonts/bricolage-grotesque.woff2) format("woff2"); }
+@font-face { font-family: "Atkinson Hyperlegible"; font-weight: 400; font-style: normal; font-display: swap; src: url(fonts/atkinson-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "Atkinson Hyperlegible"; font-weight: 700; font-style: normal; font-display: swap; src: url(fonts/atkinson-700-normal.woff2) format("woff2"); }
+@font-face { font-family: "Atkinson Hyperlegible"; font-weight: 400; font-style: italic; font-display: swap; src: url(fonts/atkinson-400-italic.woff2) format("woff2"); }
+/* Layout: one narrow study column — controls strip, progress rule, one question card at a time; the learner types every answer.
+   Case colours from the highlighter on the sheets: orange = Akkusativ, purple = Dativ, grey/black = Nominativ, turquoise = Genitiv. A correct answer is shown in the colour of its case. */
+:root {
+  --bg: #f4f4f8;
+  --card: #ffffff;
+  --ink: #1d1a2b;
+  --muted: #6a6680;
+  --line: #dcdae6;
+  --akk: #a34700;
+  --akk-soft: #ffd9b5;
+  --dat: #6a3fc4;
+  --dat-soft: #e6dafc;
+  --nom: #36363c;
+  --nom-soft: #dedee3;
+  --gen: #07686a;
+  --gen-soft: #c3f0ec;
+  --good: #22713c;
+  --good-soft: #dcf2e2;
+  --part: #6b5700;
+  --part-soft: #f8f0b4;
+  --bad: #c00018;
+  --bad-soft: #ffd3d6;
+  --display: "Bricolage Grotesque", "Avenir Next", system-ui, sans-serif;
+  --body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #15131c; --card: #1f1c29; --ink: #ecebf3; --muted: #9c98b0; --line: #34303f;
+  --akk: #ff9d52; --akk-soft: #4a2a10; --dat: #b094f5; --dat-soft: #2f2650;
+  --nom: #dcdce2; --nom-soft: #3d3d46; --gen: #4fdad0; --gen-soft: #103b3b;
+  --good: #5cc27c; --good-soft: #1c3424; --part: #e6cf5a; --part-soft: #38320f; --bad: #ff6470; --bad-soft: #4d161d;
+  color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #15131c; --card: #1f1c29; --ink: #ecebf3; --muted: #9c98b0; --line: #34303f;
+  --akk: #ff9d52; --akk-soft: #4a2a10; --dat: #b094f5; --dat-soft: #2f2650;
+  --nom: #dcdce2; --nom-soft: #3d3d46; --gen: #4fdad0; --gen-soft: #103b3b;
+  --good: #5cc27c; --good-soft: #1c3424; --part: #e6cf5a; --part-soft: #38320f; --bad: #ff6470; --bad-soft: #4d161d;
+  color-scheme: dark }
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.5; }
+.wrap { max-width: 640px; margin: 0 auto; padding-block: 20px calc(48px + env(safe-area-inset-bottom, 0px)); padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 18px; }
+
+header h1 { font-family: var(--display); font-weight: 800; font-size: clamp(1.6rem, 6vw, 2.2rem); line-height: 1.05; margin: 0; letter-spacing: -0.01em; text-wrap: balance; }
+header p { margin: 6px 0 0; color: var(--muted); font-size: 0.92rem; }
+.legend { display: inline-flex; gap: 6px; vertical-align: middle; flex-wrap: wrap; }
+
+.topbar { display: flex; justify-content: flex-end; align-items: center; gap: 14px; flex-wrap: wrap; padding-top: calc(14px + env(safe-area-inset-top, 0px)); padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.pref { display: flex; align-items: center; gap: 6px; }
+.pref .lbl { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+.seg.sm { border-radius: 8px; padding: 2px; }
+.seg.sm button { font-size: 0.78rem; padding: 3px 9px; border-radius: 6px; }
+.controls { display: flex; flex-direction: column; gap: 10px; }
+.row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.row > .lbl { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); width: 64px; flex: none; }
+.seg { display: inline-flex; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 3px; gap: 2px; flex-wrap: wrap; }
+.seg button { font: inherit; font-size: 0.88rem; border: 0; background: transparent; color: var(--ink); padding: 6px 12px; border-radius: 7px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); font-weight: 700; }
+.seg button:disabled { opacity: .35; cursor: default; }
+.seg button:focus-visible, .btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.in:focus-visible { outline: 2px solid #8a8a8a; outline-offset: 2px; } /* grey, so it never hints at a case */
+
+.progress { display: flex; align-items: center; gap: 12px; font-size: 0.85rem; color: var(--muted); font-variant-numeric: tabular-nums; flex-wrap: wrap; }
+.bar { flex: 1; min-width: 120px; height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; }
+.bar i { display: block; height: 100%; width: 0; background: var(--ink); transition: width .25s ease; }
+
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px 20px; display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+.eyebrow { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
+.word { font-family: var(--display); font-weight: 700; font-size: clamp(1.7rem, 7vw, 2.3rem); line-height: 1.1; margin: 4px 0 0; overflow-wrap: anywhere; }
+.hint { font-style: italic; color: var(--muted); margin-top: 2px; }
+.q { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+
+form { display: flex; flex-direction: column; gap: 12px; margin: 0; }
+.in-row { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.in-row .plus { color: var(--muted); font-weight: 700; }
+.in { font: inherit; font-family: var(--display); font-weight: 700; font-size: 1.1rem; color: var(--ink); background: var(--bg); border: 1.5px solid var(--line); border-radius: 10px; padding: 10px 12px; min-width: 0; }
+.in::placeholder { color: var(--muted); font-weight: 500; opacity: .8; }
+.in.prep { flex: 1 1 0; }
+.in.case { flex: 1 1 0; max-width: 11rem; }
+.in.inline { width: 7.5ch; line-height: 1.3; padding: 2px 8px; font-size: 1.05rem; border-width: 0 0 2px; border-color: #8a8a8a; border-radius: 6px 6px 0 0; vertical-align: baseline; }
+.in:disabled { opacity: 1; -webkit-text-fill-color: currentColor; }
+.AKK { --c: var(--akk); --cs: var(--akk-soft); --cl: #ee7a1c; }
+.DAT { --c: var(--dat); --cs: var(--dat-soft); --cl: #9468e6; }
+.NOM { --c: var(--nom); --cs: var(--nom-soft); --cl: #6d6d76; }
+.GEN { --c: var(--gen); --cs: var(--gen-soft); --cl: #17aaa3; }
+.in.ok { border-color: var(--cl); background: var(--cs); color: var(--c); }
+.in.partial { border-color: var(--part); background: var(--part-soft); color: var(--part); }
+.in.wrong { border-color: var(--bad); background: var(--bad-soft); color: var(--bad); }
+
+.sentence { font-size: 1.2rem; line-height: 2.1; overflow-wrap: anywhere; }
+
+.tag { display: inline-block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.05em; padding: 1px 7px; border-radius: 999px; vertical-align: 1px; }
+.tag.AKK, .filled.AKK { background: var(--akk-soft); color: var(--akk); }
+.tag.DAT, .filled.DAT { background: var(--dat-soft); color: var(--dat); }
+.tag.NOM, .filled.NOM { background: var(--nom-soft); color: var(--nom); }
+.tag.GEN, .filled.GEN { background: var(--gen-soft); color: var(--gen); }
+.filled { font-weight: 700; padding: 0 3px; border-radius: 4px; }
+
+.feedback { border-top: 1px solid var(--line); padding-top: 16px; display: flex; flex-direction: column; gap: 14px; }
+.verdict { font-family: var(--display); font-weight: 800; font-size: 1.2rem; }
+.verdict.ok { color: var(--c, var(--ink)); }
+.verdict.partial { color: var(--part); }
+.verdict.wrong { color: var(--bad); }
+.res { border-left: 3px solid var(--line); padding: 2px 0 2px 12px; display: flex; flex-direction: column; gap: 6px; }
+.res.ok { border-color: var(--cl); }
+.res.partial { border-color: var(--part); }
+.res.wrong, .res.missing { border-color: var(--bad); }
+.res-head { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.badge { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; }
+.res.ok .badge { color: var(--c); }
+.res.partial .badge { color: var(--part); }
+.res.wrong .badge, .res.missing .badge { color: var(--bad); }
+.pattern { font-size: 1.05rem; }
+.obj { color: var(--muted); font-size: 0.9rem; }
+.yours { font-size: 0.9rem; color: var(--muted); }
+.yours b { color: var(--ink); }
+.why { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; font-size: 0.95rem; }
+.ex { font-size: 0.98rem; }
+.en { display: block; color: var(--muted); font-style: italic; font-size: 0.9em; margin-top: 1px; }
+.ex .exl { margin-right: 6px;  font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+
+.actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.btn { font: inherit; font-weight: 700; padding: 12px 20px; border-radius: 12px; border: 1.5px solid var(--ink); background: var(--ink); color: var(--bg); cursor: pointer; }
+.btn.ghost { background: transparent; color: var(--ink); }
+.btn:disabled { opacity: .35; cursor: default; }
+
+.score { font-family: var(--display); font-weight: 800; font-size: 3rem; line-height: 1; font-variant-numeric: tabular-nums; }
+.tally { display: flex; gap: 14px; flex-wrap: wrap; font-size: 0.92rem; font-variant-numeric: tabular-nums; }
+.tally .ok { color: var(--good); } .tally .partial { color: var(--part); } .tally .wrong { color: var(--bad); }
+.missed { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; }
+.missed li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.missed li span:last-child { font-weight: 700; text-align: right; }
+.small { font-size: 0.88rem; color: var(--muted); }
+/* touch screens: larger tap targets */
+@media (pointer: coarse), (max-width: 600px) {
+  .seg button { min-height: 40px; }
+  .seg.sm button { min-height: 36px; padding: 6px 12px; }
+  .in.inline { min-height: 38px; }
+  .in.prep, .in.case { font-size: 1rem; padding: 10px 8px; }
+}
+/* phones: controls on one line each, page tabs across the full width, "Next" always in reach */
+@media (max-width: 600px), (max-height: 500px) and (pointer: coarse) {
+  body { -webkit-text-size-adjust: 100%; }
+  button { touch-action: manipulation; }
+  .topbar { justify-content: space-between; gap: 8px; }
+  .pref { gap: 5px; }
+  .pref .lbl { letter-spacing: 0.02em; }
+  .seg.sm button { min-height: 40px; padding: 6px 9px; }
+  .seg button { min-height: 44px; }
+  #seg-page { display: flex; flex-wrap: nowrap; width: 100%; }
+  #seg-page button { flex: 1 1 0; min-width: 0; padding: 6px 0; }
+  #seg-page button:first-child { flex-grow: 1.5; }
+  .card { padding: 18px 16px; }
+  .in.prep, .in.case { min-height: 48px; }
+  .btn { min-height: 48px; }
+  form .actions .btn { flex: 1; }
+  .feedback .actions { position: sticky; bottom: 0; background: var(--card); padding-block: 10px calc(10px + env(safe-area-inset-bottom, 0px)); margin-bottom: -10px; }
+  .feedback .actions .btn { flex: 1; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<nav class="topbar" aria-label="Display settings">
+    <div class="pref"><span class="lbl" data-t="english">English</span>
+      <div class="seg sm" id="seg-hints">
+        <button type="button" data-v="on" aria-pressed="true" data-t="on">On</button>
+        <button type="button" data-v="off" aria-pressed="false" data-t="off">Off</button>
+      </div>
+    </div>
+    <div class="pref"><span class="lbl" data-t="theme">Theme</span>
+      <div class="seg sm" id="seg-theme">
+        <button type="button" data-v="light" aria-pressed="true" data-t="light">Light</button>
+        <button type="button" data-v="dark" aria-pressed="false" data-t="dark">Dark</button>
+      </div>
+    </div>
+  </nav>
+<div class="wrap">
+  <header>
+    <h1>Präpositionen Trainer: Seite 1–8</h1>
+    <p>Adjektive und Verben mit präpositionalem Kasus · <span class="legend"><span class="tag AKK">AKK</span><span class="tag DAT">DAT</span><span class="tag NOM">NOM</span><span class="tag GEN">GEN</span></span></p>
+  </header>
+
+  <section class="controls" aria-label="Quiz settings">
+    <div class="row"><span class="lbl" data-t="layer">Layer</span>
+      <div class="seg" id="seg-layer">
+        <button type="button" data-v="1" aria-pressed="true" data-t="l1">1 · Word</button>
+        <button type="button" data-v="2" aria-pressed="false" data-t="l2">2 · Sentence</button>
+      </div>
+    </div>
+    <div class="row"><span class="lbl" data-t="page">Page</span>
+      <div class="seg" id="seg-page"></div>
+    </div>
+  </section>
+
+  <div class="progress"><div class="bar"><i id="bar"></i></div><span id="count">0 / 0</span><span id="pts"></span></div>
+
+  <main id="stage" class="card" aria-live="polite"></main>
+</div>
+
+<script>
+// [type, word, [[prep, case, sentence with _, English meaning, blank text if it differs, note, also-accepted answers]]]
+const D = [
+["a","abhängig sein",[["von", "DAT", "Viele Bauern sind _ dem Wetter abhängig.", "to depend on sb / sth"]]],
+["a","adressiert sein",[["an", "AKK", "Der Umschlag ist _ meinen Vermieter adressiert.", "to be addressed to sb"]]],
+["a","angewiesen sein",[["auf", "AKK", "Ohne Auto bin ich _ den Bus angewiesen.", "to be dependent on sb / sth"]]],
+["a","aufgeschlossen sein",[["gegenüber", "DAT", "Meine Oma ist _ neuer Technik sehr aufgeschlossen.", "to be open-minded towards sth"]]],
+["a","beeindruckt sein",[["von", "DAT", "Die Touristen waren _ dem alten Schloss beeindruckt.", "to be impressed by sb / sth"]]],
+["a","befreundet sein",[["mit", "DAT", "Seit der Schulzeit ist er _ meinem Cousin befreundet.", "to be friends with sb"]]],
+["a","begeistert sein",[["von", "DAT", "Das Publikum war _ dem Konzert begeistert.", "to be enthusiastic about sth"]]],
+["a","bekannt sein",[["als", "NOM", "Unser Nachbar ist im Dorf _ guter Koch bekannt.", "to be known as sth"],
+  ["bei", "DAT", "Der kleine Laden ist _ den Studenten gut bekannt.", "to be known among sb"],
+  ["für", "AKK", "Die Region ist _ ihren guten Käse bekannt.", "to be known for sth"]]],
+["a","beliebt sein",[["bei", "DAT", "Dieses Spiel ist _ kleinen Kindern sehr beliebt.", "to be popular with sb"]]],
+["a","bereit sein",[["zu", "DAT", "Bist du _ einem Kompromiss bereit?", "to be ready for / willing to do sth"],
+  ["für", "AKK", "Nach der Pause waren alle bereit _ den zweiten Teil.", "to be ready for sth"]]],
+["a","beschäftigt sein",[["mit", "DAT", "Lena ist den ganzen Tag _ dem Umzug beschäftigt.", "to be busy with sth"]]],
+["a","besorgt sein",[["um", "AKK", "Die Eltern sind sehr besorgt _ ihren kranken Sohn.", "to be concerned for sb / sth"],
+  ["über", "AKK", "Die Ärztin ist besorgt _ den schlechten Blutwert.", "to be worried about sth"],
+  ["wegen", "GEN", "Viele Eltern sind _ des langen Schulwegs besorgt.", "to be worried because of sth"]]],
+["a","beteiligt sein",[["an", "DAT", "Drei Autos waren _ dem Unfall beteiligt.", "to be involved in sth"]]],
+["a","beunruhigt sein",[["über", "AKK", "Die Anwohner sind _ den lauten Knall beunruhigt.", "to be worried about sth"]]],
+["a","bewandert sein",[["auf", "DAT", "Der Professor ist _ dem Gebiet der Astronomie sehr bewandert.", "to be well versed in a field"],
+  ["in", "DAT", "Meine Kollegin ist _ der deutschen Grammatik bewandert.", "to be well versed in sth"]]],
+["a","blass sein",[["vor", "DAT", "Nach dem Sturz war er blass _ Schreck.", "to be pale with (fear, shock)"]]],
+["a","böse sein",[["auf", "AKK", "Mama ist böse _ den Hund, weil er ihre Schuhe zerbissen hat.", "to be angry with sb"],
+  ["zu", "DAT", "Im Märchen ist die Stiefmutter böse _ dem Mädchen.", "to be mean to sb"]]],
+["a","charakteristisch sein",[["für", "AKK", "Der viele Regen ist charakteristisch _ den Herbst.", "to be characteristic of sb / sth"]]],
+["a","dankbar sein",[["für", "AKK", "Ich bin dir sehr dankbar _ deinen Rat.", "to be grateful for sth"]]],
+["a","eifersüchtig sein",[["auf", "AKK", "Der kleine Max ist eifersüchtig _ seinen neuen Bruder.", "to be jealous of sb"]]],
+["a","einverstanden sein",[["mit", "DAT", "Bist du _ dem Preis einverstanden?", "to agree with sth"]]],
+["a","entfernt sein",[["von", "DAT", "Das Hotel ist nur 200 Meter _ dem Strand entfernt.", "to be far from sth"]]],
+["a","entscheidend sein",[["für", "AKK", "Gute Vorbereitung ist entscheidend _ den Erfolg.", "to be decisive for sth"]]],
+["a","entsetzt sein",[["über", "AKK", "Wir waren entsetzt _ den hohen Schaden am Auto.", "to be horrified by sth"]]],
+["a","enttäuscht sein",[["von", "DAT", "Ich bin sehr _ meinem besten Freund enttäuscht.", "to be disappointed in sb / sth"],
+  ["über", "AKK", "Sie war enttäuscht _ den schlechten Service im Hotel.", "to be disappointed about sth"]]],
+["a","erfahren sein",[["in", "DAT", "Der neue Kollege ist sehr erfahren _ der Pflege.", "to be experienced in sth"]]],
+["a","erfreut sein",[["über", "AKK", "Die Lehrerin war erfreut _ den Fortschritt ihrer Klasse.", "to be pleased about sth"]]],
+["a","erstaunt sein",[["über", "AKK", "Alle waren erstaunt _ den niedrigen Preis.", "to be astonished at sth"]]],
+["a","fähig sein",[["zu", "DAT", "Nach der langen Reise war sie _ keinem klaren Gedanken fähig.", "to be capable of sth"]]],
+["a","fertig sein",[["mit", "DAT", "Seid ihr schon _ dem Essen fertig?", "to be finished with sth"]]],
+["a","frei sein",[["von", "DAT", "Dieses Produkt ist frei _ künstlichen Farbstoffen.", "to be free of sth"]]],
+["a","freundlich sein",[["zu", "DAT", "Die Verkäuferin ist immer freundlich _ ihren Kunden.", "to be friendly to sb"]]],
+["a","froh sein",[["über", "AKK", "Wir sind froh _ den Regen, denn der Garten war ganz trocken.", "to be glad about sth"]]],
+["a","geeignet sein",[["für", "AKK", "Der Film ist nicht _ kleine Kinder geeignet.", "to be suitable for sb / sth"]]],
+["a","geschickt sein",[["in", "DAT", "Mein Onkel ist geschickt _ handwerklichen Dingen.", "to be skilled at sth"]]],
+["a","gespannt sein",[["auf", "AKK", "Ich bin gespannt _ den neuen Lehrer.", "to be eager to see / curious about sth"]]],
+["a","gewöhnt sein",[["an", "AKK", "Unsere Katze ist _ den Lärm gewöhnt.", "to be used to sth"]]],
+["a","glücklich sein",[["über", "AKK", "Das Paar ist glücklich _ den positiven Bescheid.", "to be happy about sth"]]],
+["a","gut sein",[["zu", "DAT", "Die Großeltern waren immer sehr gut _ ihren Enkeln.", "to be kind to sb"],
+  ["in", "DAT", "Meine Schwester ist gut _ der Schule.", "to be good at sth", null, "Your sheet marks the Akkusativ here; gut in takes the Dativ (in diesem Fach)."]]],
+["a","immun sein",[["gegen", "AKK", "Wer geimpft ist, ist meistens immun _ das Virus.", "to be immune to sth"]]],
+["a","interessiert sein",[["an", "DAT", "Mehrere Käufer sind _ dem alten Haus interessiert.", "to be interested in sth"]]],
+["a","misstrauisch sein",[["gegenüber", "DAT", "Der Hund ist _ fremden Menschen misstrauisch.", "to be suspicious of sb"]]],
+["a","müde sein",[["von", "DAT", "Die Kinder sind müde _ dem langen Spaziergang.", "to be tired from sth"]]],
+["a","nachlässig sein",[["in", "DAT", "Er ist nachlässig _ der Pflege seines Fahrrads.", "to be careless in sth"]]],
+["a","nett sein",[["zu", "DAT", "Alle waren sehr nett _ mir.", "to be nice to sb"]]],
+["a","neugierig sein",[["auf", "AKK", "Bist du neugierig _ den Inhalt des Pakets?", "to be curious about sth"]]],
+["a","nützlich sein",[["für", "AKK", "Ein gutes Wörterbuch ist nützlich _ den Unterricht.", "to be useful for sb / sth"]]],
+["a","reich sein",[["an", "DAT", "Nüsse sind reich _ gesunden Fetten.", "to be rich in sth"]]],
+["a","schädlich sein",[["für", "AKK", "Zu viel Zucker ist schädlich _ den Körper.", "to be harmful to sb / sth"]]],
+["a","schuld sein",[["an", "DAT", "Wer ist _ dem Streit schuld?", "to be to blame for sth"]]],
+["a","stolz sein",[["auf", "AKK", "Opa ist stolz _ seinen gepflegten Garten.", "to be proud of sb / sth"]]],
+["a","stumm sein",[["vor", "DAT", "Als sie die Schlange sah, war sie stumm _ Angst.", "to be speechless with (shock, fear)"]]],
+["a","traurig sein",[["über", "AKK", "Die Kinder sind traurig _ den Tod ihres Hamsters.", "to be sad about sth"]]],
+["a","überzeugt sein",[["von", "DAT", "Ich bin _ deinem Talent überzeugt.", "to be convinced of sth"]]],
+["a","unterteilt sein",[["in", "AKK", "Der Kurs ist _ einen theoretischen und einen praktischen Teil unterteilt.", "to be divided into sth"]]],
+["a","verantwortlich sein",[["für", "AKK", "Der Hausmeister ist _ den Garten verantwortlich.", "to be responsible for sb / sth"]]],
+["a","verärgert sein",[["über", "AKK", "Die Kundin war verärgert _ den defekten Toaster.", "to be annoyed about sth"]]],
+["a","verliebt sein",[["in", "AKK", "Seit dem Sommer ist sie _ einen Italiener verliebt.", "to be in love with sb"]]],
+["a","verrückt sein",[["nach", "DAT", "Mein Bruder ist ganz verrückt _ schnellen Autos.", "to be crazy about sb / sth"]]],
+["a","allergisch sein",[["auf", "AKK", "Ich reagiere stark, denn ich bin allergisch _ Nüsse.", "to be allergic to sth", null, null, ["gegen"]],
+  ["gegen", "AKK", "Mein Vater ist allergisch _ den Staub im Keller.", "to be allergic to sth", null, null, ["auf"]]]],
+["a","angenehm sein",[["für", "AKK", "Das warme Wasser ist angenehm _ den Rücken.", "to be pleasant for sb"]]],
+["a","angesehen sein",[["bei", "DAT", "Die Richterin ist _ allen Kollegen sehr angesehen.", "to be respected by sb"]]],
+["a","anstrengend sein",[["für", "AKK", "Der steile Weg war anstrengend _ den alten Hund.", "to be tiring for sb"]]],
+["a","ärgerlich sein",[["für", "AKK", "Der Fehler ist ärgerlich _ den Verein, denn er kostet viel Geld.", "to be annoying for sb"],
+  ["auf", "AKK", "Sie ist ärgerlich _ ihren Mann, weil er den Termin vergessen hat.", "to be cross with sb"],
+  ["über", "AKK", "Viele Pendler sind ärgerlich _ den Ausfall der Züge.", "to be annoyed about sth"]]],
+["a","arm sein",[["an", "DAT", "Diese Kost ist arm _ wichtigen Vitaminen.", "to be poor in sth"]]],
+["a","aufmerksam machen / werden",[["auf", "AKK", "Durch ein Plakat wurde ich _ den Sprachkurs aufmerksam.", "to draw attention to / become aware of sth"]]],
+["a","begierig sein",[["nach", "DAT", "Nach der Diät war er begierig _ süßem Kuchen.", "to be eager for sth"]]],
+["a","behilflich sein",[["bei", "DAT", "Darf ich Ihnen _ der Suche behilflich sein?", "to help with sth"]]],
+["a","berühmt sein",[["für", "AKK", "Das Café ist berühmt _ seinen Apfelkuchen.", "to be famous for sth"]]],
+["a","besessen sein",[["von", "DAT", "Der Forscher war _ einer einzigen Idee besessen.", "to be obsessed with sth"]]],
+["a","besonders sein",[["an", "DAT", "Was ist denn so besonders _ diesem Handy?", "to be special about sb / sth"]]],
+["a","betroffen sein",[["von", "DAT", "Tausende Haushalte waren _ dem Stromausfall betroffen.", "to be affected by sth"],
+  ["über", "AKK", "Alle waren tief betroffen _ den plötzlichen Tod des Kollegen.", "to be dismayed at sth"]]],
+["a","bezeichnend sein",[["für", "AKK", "Diese Ausrede ist bezeichnend _ seinen Charakter.", "to be typical / telling of sb / sth"]]],
+["a","blind sein",[["vor", "DAT", "Sie rannte blind _ Tränen aus dem Zimmer.", "to be blinded by (love, rage)"]]],
+["a","ehrlich sein",[["zu", "DAT", "Ein guter Freund ist immer ehrlich _ dir.", "to be honest with sb", null, null, ["gegenüber"]],
+  ["gegenüber", "DAT", "Sei mir _ bitte ehrlich!", "to be honest with sb", null, "gegenüber can also follow the noun or pronoun: mir gegenüber."]]],
+["a","geduldig sein",[["mit", "DAT", "Bitte sei geduldig _ mir, ich lerne noch.", "to be patient with sb"]]],
+["a","gefährlich sein",[["für", "AKK", "Glasscherben am Strand sind gefährlich _ den Hund.", "to be dangerous for sb"]]],
+["a","genug sein",[["für", "AKK", "Eine Pizza ist genug _ uns beide.", "to be enough for sb / sth"]]],
+["a","geschieden sein",[["von", "DAT", "Er ist schon lange _ seiner ersten Frau geschieden.", "to be divorced from sb"]]],
+["a","getrennt sein",[["von", "DAT", "Die Küche ist durch eine Tür _ dem Wohnzimmer getrennt.", "to be separated from sb"]]],
+["a","gierig sein",[["nach", "DAT", "Der König im Märchen war gierig _ immer mehr Gold.", "to be greedy for sth"],
+  ["auf", "AKK", "Die Möwen sind gierig _ jeden Krümel.", "to be greedy / hungry for sth"]]],
+["a","gleichgültig sein",[["gegenüber", "DAT", "Man darf _ dem Leid anderer nicht gleichgültig sein.", "to be indifferent towards sb"]]],
+["a","höflich sein",[["zu", "DAT", "Am Telefon war der Mann sehr höflich _ mir.", "to be polite to sb"]]],
+["a","hungrig sein",[["nach", "DAT", "Nach der Trennung war sie hungrig _ menschlicher Nähe.", "to hunger for sth"],
+  ["auf", "AKK", "Nach dem Schwimmen bin ich hungrig _ einen großen Teller Nudeln.", "to be hungry for sth"]]],
+["a","empfänglich sein",[["für", "AKK", "Er ist sehr empfänglich _ jedes Kompliment.", "to be receptive / susceptible to sth"]]],
+["a","empfindlich sein",[["gegen", "AKK", "Dieses Holz ist empfindlich _ jeden Kratzer.", "to be sensitive to sth"],
+  ["gegenüber", "DAT", "Viele alte Menschen sind großer Hitze _ empfindlich.", "to be sensitive to sth", null, "gegenüber can also follow the noun or pronoun: mir gegenüber."]]],
+["a","erkrankt sein",[["an", "DAT", "Zwei Kinder aus der Klasse sind _ Masern erkrankt.", "to be ill with sth"]]],
+["a","erleichtert sein",[["über", "AKK", "Ich bin erleichtert _ den guten Ausgang der Operation.", "to be relieved about sth"]]],
+["a","fair sein",[["zu", "DAT", "Eine Schiedsrichterin muss fair _ beiden Teams sein.", "to be fair to sb", null, null, ["gegenüber"]],
+  ["gegenüber", "DAT", "Diese Regel ist den Jüngeren _ nicht fair.", "to be fair to sb", null, "gegenüber can also follow the noun or pronoun: mir gegenüber."]]],
+["a","frech sein",[["zu", "DAT", "Der Junge war frech _ seiner Lehrerin.", "to be cheeky to sb"]]],
+["a","offen sein",[["für", "AKK", "Unser Chef ist offen _ jeden Vorschlag.", "to be open to sth"]]],
+["a","passend sein",[["für", "AKK", "Das Kleid ist passend _ den festlichen Anlass.", "to be suitable for sb / sth"],
+  ["zu", "DAT", "Hast du einen Gürtel passend _ den braunen Schuhen?", "to go with / match sth"]]],
+["a","peinlich sein",[["für", "AKK", "Der Versprecher war peinlich _ den Minister.", "to be embarrassing for sb"]]],
+["a","reif sein",[["für", "AKK", "Nach dem stressigen Jahr bin ich reif _ den Urlaub.", "to be ready / mature enough for sth"]]],
+["a","rot sein / werden",[["vor", "DAT", "Als alle ihn ansahen, wurde er rot _ Scham.", "to be / go red with (anger, shame)"]]],
+["a","sauer sein",[["auf", "AKK", "Bist du immer noch sauer _ deinen Mitbewohner?", "to be annoyed with sb (colloquial)"]]],
+["a","schlecht sein",[["für", "AKK", "Zu wenig Bewegung ist schlecht _ den Rücken.", "to be bad for sb / sth"]]],
+["a","schlimm sein",[["für", "AKK", "Der Verlust war schlimm _ den kleinen Jungen.", "to be bad for sb"]]],
+["a","schwer sein",[["für", "AKK", "Der Abschied war schwer _ meinen Vater.", "to be difficult for sb"]]],
+["a","schwierig sein",[["für", "AKK", "Der erste Monat ist oft schwierig _ einen neuen Mitarbeiter.", "to be difficult for sb"]]],
+["a","sicher sein",[["vor", "DAT", "Im Haus sind wir sicher _ dem Gewitter.", "to be safe from sb / sth"]]],
+["a","starr sein",[["vor", "DAT", "Das Reh stand starr _ Schreck auf der Straße.", "to be stiff with (cold, fear)"]]],
+["a","streng sein",[["zu", "DAT", "Warum ist der Trainer so streng _ den Anfängern?", "to be strict with sb"]]],
+["a","süchtig sein",[["nach", "DAT", "Manche Jugendliche sind süchtig _ ihrem Smartphone.", "to be addicted to sth"]]],
+["a","tolerant sein",[["gegenüber", "DAT", "Die Stadt ist tolerant _ anderen Kulturen.", "to be tolerant of sb"]]],
+["a","typisch sein",[["für", "AKK", "Dieser Humor ist typisch _ meinen Onkel.", "to be typical of sb / sth"]]],
+["a","umgeben sein",[["von", "DAT", "Das Dorf ist _ hohen Bergen umgeben.", "to be surrounded by sth"]]],
+["a","verabredet sein",[["mit", "DAT", "Um acht bin ich _ meiner Schwester verabredet.", "to have arranged to meet sb"]]],
+["a","vereinbar sein",[["mit", "DAT", "Das ist nicht _ dem Gesetz vereinbar.", "to be compatible with sth"]]],
+["v","abbringen",[["von", "DAT", "Niemand kann sie _ ihrem Plan abbringen.", "to talk sb out of sth"]]],
+["v","sich abgeben",[["mit", "DAT", "Unsere Chefin gibt sich nicht gern _ kleinen Problemen ab.", "to associate with sb, to bother with sth"]]],
+["v","abhalten",[["von", "DAT", "Der Regen hat uns nicht _ einem Spaziergang abgehalten.", "to keep sb from sth"]]],
+["v","abhängen",[["von", "DAT", "Der Preis hängt _ der Größe ab.", "to depend on sth"]]],
+["v","sich abhärten",[["gegen", "AKK", "Mit kalten Duschen härtet er sich _ den Winter ab.", "to toughen yourself against sth"]]],
+["v","absehen",[["von", "DAT", "Bitte sehen Sie _ weiteren Anrufen ab.", "to refrain from sth"]]],
+["v","achten",[["auf", "AKK", "Beim Radfahren musst du _ den Verkehr achten.", "to pay attention to sth"]]],
+["v","ändern",[["an", "DAT", "Der Architekt will noch etwas _ dem Entwurf ändern.", "to change sth about sth"]]],
+["v","anfangen",[["mit", "DAT", "Morgen fange ich _ einer neuen Serie an.", "to start with sth"]]],
+["v","sich ängstigen",[["vor", "DAT", "Das Pferd ängstigt sich _ dem Donner.", "to be afraid of sth"],
+  ["um", "AKK", "Oma ängstigt sich _ ihren Enkel, wenn er allein reist.", "to be worried about sb"]]],
+["v","sich anpassen",[["an", "AKK", "Kinder passen sich schnell _ einen neuen Ort an.", "to adapt to sth"]]],
+["v","anregen",[["zu", "DAT", "Der Vortrag hat uns _ einer langen Diskussion angeregt.", "to prompt / encourage sb to do sth"]]],
+["v","anrufen",[["bei", "DAT", "Ich habe gestern _ der Versicherung angerufen.", "to call (a place / company)"]]],
+["v","ansehen",[["als", "AKK", "Die Spieler sehen ihre Trainerin _ großes Vorbild an.", "to regard sb as sth"]]],
+["v","antworten",[["auf", "AKK", "Warum hast du nicht _ meinen Brief geantwortet?", "to reply to sth"]]],
+["v","arbeiten",[["als", "NOM", "Im Sommer arbeitet Jonas _ Kellner in einem Biergarten.", "to work as sth"],
+  ["bei", "DAT", "Meine Mutter arbeitet seit Jahren _ der Post.", "to work for (a company)"],
+  ["an", "DAT", "Das Team arbeitet _ einer besseren Lösung.", "to work at / on sth"]]],
+["v","sich ärgern",[["über", "AKK", "Jeden Morgen ärgere ich mich _ den Stau.", "to be annoyed about sb / sth"]]],
+["v","auffordern",[["zu", "DAT", "Die Polizei forderte die Menge _ einem ruhigen Verhalten auf.", "to call on sb to do sth"]]],
+["v","aufhören",[["mit", "DAT", "Kannst du bitte _ dem Singen aufhören?", "to stop doing sth"]]],
+["v","aufpassen",[["auf", "AKK", "Passt du kurz _ meinen Koffer auf?", "to look after sb / sth"]]],
+["v","sich aufregen",[["über", "AKK", "Papa regt sich _ den kaputten Drucker auf.", "to get worked up about sth"]]],
+["v","ausdrücken",[["in", "DAT", "Die Größe wird meistens _ Zentimetern ausgedrückt.", "to express in sth (numbers, words)"],
+  ["mit", "DAT", "Sie drückt ihre Gefühle _ ihrer Musik aus.", "to express with sth"]]],
+["v","sich auseinandersetzen",[["mit", "DAT", "In dem Seminar setzen wir uns _ der Geschichte Berlins auseinander.", "to deal with / come to terms with sth"]]],
+["v","ausgeben",[["für", "AKK", "Im Urlaub geben wir viel _ gutes Essen aus.", "to spend (money) on sth"]]],
+["v","ausgehen",[["von", "DAT", "Die Ärzte gehen _ einer schnellen Heilung aus.", "to start from / assume sth"]]],
+["v","aussehen",[["nach", "DAT", "Der Himmel sieht _ einem Gewitter aus.", "to look like sth"]]],
+["v","sich aussprechen",[["gegen", "AKK", "Der Verein sprach sich klar _ den Bau des Parkhauses aus und will ihn verhindern.", "to speak out against sth"],
+  ["für", "AKK", "Der Verein sprach sich klar _ den neuen Radweg aus und will ihn mitbezahlen.", "to speak out in favour of sth"],
+  ["mit", "DAT", "Nach dem Streit hat sie sich endlich _ ihrer Freundin ausgesprochen.", "to have a heart-to-heart with sb"]]],
+["v","basieren",[["auf", "DAT", "Der Film basiert _ einem bekannten Roman.", "to be based on sth"]]],
+["v","sich bedanken",[["bei", "DAT", "Hast du dich schon _ deiner Tante bedankt?", "to thank sb"],
+  ["für", "AKK", "Hast du dich schon _ den Kuchen bedankt?", "to say thanks for sth"]]],
+["v","sich beeilen",[["mit", "DAT", "Beeil dich bitte _ dem Anziehen, der Bus kommt gleich!", "to hurry up with sth"]]],
+["v","befördern",[["zu", "DAT", "Nach drei Jahren wurde sie _ Abteilungsleiterin befördert.", "to promote sb to sth", "zur"]]],
+["v","sich befreien",[["von", "DAT", "Mit Yoga befreit sie sich _ dem täglichen Stress.", "to free yourself from sth"],
+  ["aus", "DAT", "Der Fuchs konnte sich _ der Falle befreien.", "to escape from sth"]]],
+["v","beginnen",[["mit", "DAT", "Das Fest beginnt _ einem kurzen Lied.", "to begin with sth"]]],
+["v","sich beklagen",[["bei", "DAT", "Der Mieter hat sich _ der Hausverwaltung über den Müll beklagt.", "to complain to sb"],
+  ["über", "AKK", "Der Mieter hat sich bei der Hausverwaltung _ den Müll beklagt.", "to complain about sth"]]],
+["v","sich bemühen",[["um", "AKK", "Seit Monaten bemüht er sich _ einen Kitaplatz.", "to make an effort to get sth"]]],
+["v","berichten",[["über", "AKK", "Die Zeitung berichtet _ den Brand in der Altstadt.", "to report on sth"],
+  ["von", "DAT", "Beim Abendessen berichtete er _ seinem ersten Arbeitstag.", "to tell about sth"]]],
+["v","sich beschäftigen",[["mit", "DAT", "In ihrer Freizeit beschäftigt sie sich _ alten Münzen.", "to occupy yourself with sth"]]],
+["v","sich beschränken",[["auf", "AKK", "Bitte beschränken Sie sich _ den wichtigsten Punkt.", "to limit yourself to sth"]]],
+["v","beschreiben",[["als", "AKK", "Die Zeugin beschreibt den Täter _ einen großen, schlanken Mann.", "to describe as sth"]]],
+["v","bestehen",[["aus", "DAT", "Das Team besteht _ fünf Personen.", "to consist of sth"],
+  ["auf", "DAT", "Der Kunde besteht _ einer schriftlichen Bestätigung.", "to insist on sth"],
+  ["in", "DAT", "Meine Aufgabe besteht _ der Betreuung der Gäste.", "to lie in sth"]]],
+["v","sich bewerben",[["um", "AKK", "Mehr als hundert Leute haben sich _ den Job beworben.", "to apply for sth"]]],
+["v","bezeichnen",[["als", "AKK", "Sie bezeichnet ihren Hund _ ihren besten Freund.", "to call / describe sb as sth"]]],
+["v","sich beziehen",[["auf", "AKK", "Meine Frage bezieht sich _ den letzten Absatz.", "to refer to sth"]]],
+["v","bitten",[["um", "AKK", "Darf ich Sie _ einen Stift bitten?", "to ask for sth"]]],
+["v","bringen",[["zu", "DAT", "Der Clown brachte alle _ Lachen.", "to drive sb to sth", "zum"]]],
+["v","danken",[["für", "AKK", "Wir danken Ihnen _ Ihren Besuch.", "to thank for sth"]]],
+["v","denken",[["an", "AKK", "Denkst du bitte _ den Schlüssel?", "to think of sb / sth"]]],
+["v","dienen",[["zu", "DAT", "Der Knopf dient _ Einstellen der Uhrzeit.", "to serve for / be used for sth", "zum"],
+  ["als", "NOM", "Die alte Kiste dient uns _ Tisch.", "to serve as sth"]]],
+["v","sich eignen",[["für", "AKK", "Diese Schuhe eignen sich gut _ den Winter.", "to be suitable for sth"],
+  ["zu", "DAT", "Das ruhige Café eignet sich gut _ Lernen.", "to be suitable for sth", "zum"]]],
+["v","sich einigen",[["mit", "DAT", "Nach langem Gespräch hat er sich _ seinem Vermieter auf eine Lösung geeinigt.", "to come to an agreement with sb"],
+  ["auf", "AKK", "Nach langem Gespräch hat er sich mit seinem Vermieter _ eine Lösung geeinigt.", "to agree on sth"]]],
+["v","einladen",[["zu", "DAT", "Darf ich dich _ einem Kaffee einladen?", "to invite sb to sth"]]],
+["v","sich entscheiden",[["für", "AKK", "Am Ende hat sie sich _ den roten Mantel entschieden.", "to decide on sth"]]],
+["v","sich entschließen",[["zu", "DAT", "Nach langer Überlegung entschloss er sich _ einem Studium.", "to make up your mind to do sth"]]],
+["v","sich entschuldigen",[["bei", "DAT", "Du musst dich _ deinem Bruder für die Lüge entschuldigen.", "to apologise to sb"],
+  ["für", "AKK", "Du musst dich bei deinem Bruder _ die Lüge entschuldigen.", "to apologise for sth"]]],
+["v","entstehen",[["aus", "DAT", "Käse entsteht _ frischer Milch.", "to develop / arise from sth"]]],
+["v","sich erholen",[["von", "DAT", "Sie erholt sich langsam _ der Grippe.", "to recover from sth"]]],
+["v","sich erinnern",[["an", "AKK", "Ich erinnere mich gern _ den Sommer in Italien.", "to remember sb / sth"]]],
+["v","erkennen",[["an", "DAT", "Man erkennt den Vogel _ seinem roten Schnabel.", "to recognise sb by sth"]]],
+["a","anerkannt sein",[["als", "NOM", "Sie ist _ Expertin anerkannt.", "to be recognised as sth"]]],
+["a","verwandt sein",[["mit", "DAT", "Bist du _ dem Bürgermeister verwandt?", "to be related to sb"]]],
+["a","verwundert sein",[["über", "AKK", "Alle waren _ seinen plötzlichen Erfolg verwundert.", "to be surprised at sth"]]],
+["a","wichtig sein",[["für", "AKK", "Regelmäßiger Schlaf ist wichtig _ den Körper.", "to be important for sb / sth"]]],
+["a","wütend sein",[["auf", "AKK", "Sie ist wütend _ ihren Bruder, weil er gelogen hat.", "to be furious with sb"],
+  ["über", "AKK", "Die Fahrgäste sind wütend _ die ständige Verspätung.", "to be furious about sth"]]],
+["a","zufrieden sein",[["mit", "DAT", "Die Chefin ist _ dem Ergebnis zufrieden.", "to be satisfied with sth"]]],
+["a","zurückhaltend sein",[["gegenüber", "DAT", "Er ist _ neuen Kollegen zuerst zurückhaltend.", "to be reserved towards sb"]]],
+["a","zuständig sein",[["für", "AKK", "Wer ist hier _ den Einkauf zuständig?", "to be in charge of sth"]]],
+["a","kritisch sein",[["gegen", "AKK", "Mein Opa ist kritisch _ jeden neuen Vorschlag.", "to be critical of sth"],
+  ["gegenüber", "DAT", "Viele Bürger sind kritisch _ dem neuen Gesetz.", "to be critical towards sb / sth"]]],
+["a","lieb sein",[["zu", "DAT", "Sei bitte lieb _ deinem kleinen Bruder!", "to be sweet / kind to sb"]]],
+["a","neidisch sein",[["auf", "AKK", "Er ist neidisch _ den Erfolg seiner Schwester.", "to be envious of sb / sth"]]],
+["a","vergleichbar sein",[["mit", "DAT", "Diese Wohnung ist nicht _ unserem alten Haus vergleichbar.", "to be comparable to sth"]]],
+["a","verheiratet sein",[["mit", "DAT", "Sie ist seit zehn Jahren _ einem Spanier verheiratet.", "to be married to sb"]]],
+["a","verschieden sein",[["von", "DAT", "Mein Geschmack ist sehr verschieden _ deinem.", "to be different from sb / sth"]]],
+["a","versessen sein",[["auf", "AKK", "Die Kinder sind ganz versessen _ den neuen Spielplatz.", "to be mad keen on sth"]]],
+["a","verwickelt sein",[["in", "AKK", "Der Politiker ist _ einen Skandal verwickelt.", "to be involved / entangled in sth"]]],
+["a","voll sein",[["von", "DAT", "Der Platz war voll _ fröhlichen Menschen.", "to be full of sb / sth", null, "Your sheet says “von” as the main word here. It was read as “voll” (voll von / voll mit).", ["mit"]],
+  ["mit", "DAT", "Der Koffer ist voll _ alten Büchern.", "to be full of / filled with sth", null, null, ["von"]]]],
+["a","wild sein",[["auf", "AKK", "Meine Tochter ist ganz wild _ den neuen Film.", "to be crazy about sth"]]],
+["a","zornig sein",[["auf", "AKK", "Der Vater war zornig _ seinen Sohn, weil er gelogen hatte.", "to be angry with sb"],
+  ["über", "AKK", "Sie war zornig _ die ungerechte Entscheidung.", "to be angry about sth"]]],
+["v","diskutieren",[["mit", "DAT", "Tim diskutiert oft _ seinem Vater über den Klimaschutz.", "to discuss with sb"],
+  ["über", "AKK", "Tim diskutiert oft mit seinem Vater _ den Klimaschutz.", "to discuss sth"]]],
+["v","debattieren",[["mit", "DAT", "Die Ministerin debattiert _ der Opposition über den Haushalt.", "to debate with sb"],
+  ["über", "AKK", "Die Ministerin debattiert mit der Opposition _ den Haushalt.", "to debate sth"]]],
+["v","erklären",[["mit", "DAT", "Er erklärt seinen Fehler _ dem großen Stress.", "to explain sth by / with sth"]]],
+["v","sich erkundigen",[["bei", "DAT", "Der Tourist erkundigt sich _ der Polizistin nach dem Weg.", "to ask sb (for information)"],
+  ["nach", "DAT", "Der Tourist erkundigt sich bei der Polizistin _ dem Weg.", "to enquire about sth"]]],
+["v","sich ernähren",[["von", "DAT", "Pandas ernähren sich fast nur _ Bambus.", "to live / feed on sth"]]],
+["v","ernennen",[["zu", "DAT", "Der Präsident ernannte sie _ Ministerin.", "to appoint sb as sth", "zur"]]],
+["v","erschrecken",[["vor", "DAT", "Das Kind erschrak _ dem großen Hund.", "to be frightened by sb / sth"]]],
+["v","erwarten",[["von", "DAT", "Was erwartest du _ deinem neuen Chef?", "to expect sth of sb"]]],
+["v","erziehen",[["zu", "DAT", "Die Eltern erziehen ihre Kinder _ Selbstständigkeit.", "to bring sb up to be sth", "zur"]]],
+["v","fehlen",[["an", "DAT", "In dieser Schule fehlt es _ guten Computern.", "to be lacking in sth"]]],
+["v","fliehen",[["vor", "DAT", "Die Menschen fliehen _ dem Krieg.", "to flee from sb / sth"]]],
+["v","fordern",[["von", "DAT", "Die Trainerin fordert _ ihren Spielern mehr Disziplin.", "to demand sth of sb", null, "Your sheet says “vor”. The fixed combination is fordern von + Dativ."]]],
+["v","fragen",[["nach", "DAT", "Ein Mann hat _ dem Preis gefragt.", "to ask about / for sth"]]],
+["v","sich freuen",[["auf", "AKK", "Ich freue mich schon _ den Urlaub im nächsten Sommer.", "to look forward to sth"],
+  ["über", "AKK", "Sie hat sich gestern sehr _ das Geschenk gefreut.", "to be happy about sth"]]],
+["v","sich fügen",[["in", "AKK", "Er musste sich _ sein Schicksal fügen.", "to resign yourself to sth", null, "Your sheet marks the Dativ here; sich fügen in takes the Akkusativ (in sein Schicksal)."]]],
+["v","führen",[["zu", "DAT", "Zu wenig Schlaf führt _ gesundheitlichen Problemen.", "to lead to sth"]]],
+["v","sich fürchten",[["vor", "DAT", "Viele Kinder fürchten sich _ der Dunkelheit.", "to be afraid of sb / sth"]]],
+["v","gehen",[["um", "AKK", "In dem Film geht es _ einen jungen Musiker.", "to be about sth (es geht um …)", null, "Your sheet marks the Dativ here; um always takes the Akkusativ (um einen Musiker)."]]],
+["v","gehören",[["zu", "DAT", "Pünktlichkeit gehört _ meinen Stärken.", "to belong to / be part of sth"]]],
+["v","gelten",[["als", "NOM", "Er gilt _ der beste Arzt der Stadt.", "to be regarded as sth"]]],
+["v","geraten",[["in", "AKK", "Die Firma ist _ große Schwierigkeiten geraten.", "to get into sth (trouble, danger)"]]],
+["v","sich gewöhnen",[["an", "AKK", "Ich muss mich erst _ den neuen Rhythmus gewöhnen.", "to get used to sb / sth"]]],
+["v","glauben",[["an", "AKK", "Sie glaubt fest _ ihren Erfolg.", "to believe in sb / sth"]]],
+["v","gliedern",[["in", "AKK", "Der Text ist _ drei Teile gegliedert.", "to divide into sth"]]],
+["v","gratulieren",[["zu", "DAT", "Wir gratulieren dir _ Geburtstag!", "to congratulate sb on sth", "zum"]]],
+["v","halten",[["von", "DAT", "Was hältst du _ meiner Idee?", "to think sth of sb / sth"]]],
+["v","handeln",[["von", "DAT", "Das Buch handelt _ einer großen Liebe.", "to be about sth"]]],
+["v","sich handeln",[["um", "AKK", "Es handelt sich _ einen Irrtum.", "to be a matter of sth (es handelt sich um …)"]]],
+["v","hoffen",[["auf", "AKK", "Die Bauern hoffen _ einen warmen Sommer.", "to hope for sth"]]],
+["v","hören",[["von", "DAT", "Ich habe lange nichts _ meinem Bruder gehört.", "to hear from / about sb"],
+  ["auf", "AKK", "Du solltest _ den Rat deiner Ärztin hören.", "to listen to (follow) sb / sth"]]],
+["v","(sich) informieren",[["über", "AKK", "Ich möchte mich _ den Deutschkurs informieren.", "to inform (yourself) about sth"],
+  ["bei", "DAT", "Informieren Sie sich bitte _ Ihrer Krankenkasse.", "to get information from sb"]]],
+["v","sich interessieren",[["für", "AKK", "Interessierst du dich _ klassische Musik?", "to be interested in sth"]]],
+["v","sich irren",[["in", "DAT", "Ich habe mich _ der Hausnummer geirrt.", "to be mistaken about sth"]]],
+["v","kämpfen",[["für", "AKK", "Die Aktivistin kämpft _ den Frieden und gegen den Krieg.", "to fight for sth", null, null, ["um"]],
+  ["gegen", "AKK", "Die Aktivistin kämpft für den Frieden und _ den Krieg.", "to fight against sb / sth"],
+  ["um", "AKK", "Die beiden Mannschaften kämpfen _ den ersten Platz.", "to fight for / compete for sth", null, "Your sheet says “über”. The fixed combination is kämpfen um + Akkusativ."]]],
+["v","klagen",[["über", "AKK", "Der Patient klagt _ starke Kopfschmerzen.", "to complain about sth"]]],
+["v","kommen",[["zu", "DAT", "Auf der Autobahn kam es _ einem Unfall.", "to come to sth, to happen (es kommt zu …)"]]],
+["v","sich konzentrieren",[["auf", "AKK", "Bei dem Lärm kann ich mich nicht _ den Text konzentrieren.", "to concentrate on sth"]]],
+["v","sich kümmern",[["um", "AKK", "Wer kümmert sich _ den Hund?", "to take care of sb / sth"]]],
+["v","lachen",[["über", "AKK", "Alle haben _ den Witz gelacht.", "to laugh about sth"]]],
+["v","leben",[["von", "DAT", "Er lebt _ seiner kleinen Rente.", "to live on sth"]]],
+["v","leiden",[["an", "DAT", "Meine Tante leidet _ einer seltenen Krankheit.", "to suffer from (an illness)", null, null, ["unter"]],
+  ["unter", "DAT", "Die Anwohner leiden _ dem Lärm der Baustelle.", "to suffer because of sth"]]],
+["v","liegen",[["an", "DAT", "Die Verspätung liegt _ dem schlechten Wetter.", "to be due to sth"]]],
+["v","machen",[["zu", "DAT", "Die Fans machten den Sänger _ einem Star.", "to turn sb / sth into sth"]]],
+["v","mangeln",[["an", "DAT", "Es mangelt der Firma _ qualifizierten Arbeitskräften.", "to lack sth (es mangelt an …)"]]],
+["v","nachdenken",[["über", "AKK", "Ich muss noch _ deinen Vorschlag nachdenken.", "to think about sth"]]],
+["v","neigen",[["zu", "DAT", "Mein Vater neigt _ Übertreibungen.", "to tend towards sth"]]],
+["v","sich orientieren",[["an", "DAT", "Der Preis orientiert sich _ der Nachfrage.", "to be guided by sth"]]],
+["v","passen",[["zu", "DAT", "Die Schuhe passen gut _ deinem Kleid.", "to go with / match sth"]]],
+["v","protestieren",[["gegen", "AKK", "Tausende protestieren _ den Bau der Straße.", "to protest against sth"]]],
+["v","sich rächen",[["an", "DAT", "Er wollte sich _ seinem Feind für die Beleidigung rächen.", "to take revenge on sb"],
+  ["für", "AKK", "Er wollte sich an seinem Feind _ die Beleidigung rächen.", "to take revenge for sth"]]],
+["v","sich ranken",[["um", "AKK", "_ den alten Turm ranken sich viele Legenden.", "to entwine / be woven around sth", "Um"]]],
+["v","raten",[["zu", "DAT", "Der Arzt riet ihm _ einer Operation.", "to advise sb to do sth"]]],
+["v","reagieren",[["auf", "AKK", "Wie hat er _ deinen Brief reagiert?", "to react to sth"]]],
+["v","rechnen",[["mit", "DAT", "Wir rechnen _ einem langen Winter.", "to expect / reckon with sth"]]],
+["v","reden",[["mit", "DAT", "Du solltest _ deinem Chef über das Problem reden.", "to talk to sb"],
+  ["über", "AKK", "Du solltest mit deinem Chef _ das Problem reden.", "to talk about sth"]]],
+["v","sich richten",[["an", "AKK", "Das Angebot richtet sich _ junge Familien.", "to be aimed at sb"]]],
+["v","schimpfen",[["auf", "AKK", "Der Taxifahrer schimpft _ den Verkehr.", "to grumble about / curse sb / sth", null, null, ["über"]]]],
+["v","riechen",[["nach", "DAT", "In der Küche riecht es _ frischem Brot.", "to smell of sth"]]],
+["v","schmecken",[["nach", "DAT", "Das Eis schmeckt _ reifen Erdbeeren.", "to taste of sth"]]],
+["v","schreiben",[["an", "DAT", "Sie schreibt seit drei Jahren _ ihrem ersten Roman.", "to be working on (a text)", null, "Dativ = working on a text (as on your sheet). Writing to a person takes the Akkusativ: einen Brief an den Chef schreiben."]]],
+["v","sich schützen",[["vor", "DAT", "Mit dieser Creme schützt du dich _ der Sonne.", "to protect yourself from sth"]]],
+["v","sehen",[["nach", "DAT", "Kannst du bitte kurz _ den Kindern sehen?", "to check on / look after sb / sth", null, "Your sheet marks the Akkusativ here; nach always takes the Dativ (nach den Kindern)."]]],
+["v","sich sehnen",[["nach", "DAT", "Im Winter sehne ich mich _ der Sonne.", "to long for sb / sth"]]],
+["v","senken",[["um", "AKK", "Der Händler senkt den Preis _ zehn Euro, von 50 auf 40 Euro.", "to lower by (an amount)"],
+  ["auf", "AKK", "Der Händler senkt den Preis um zehn Euro, von 50 _ 40 Euro.", "to lower to (a level)"]]],
+["v","sinken",[["um", "AKK", "Die Temperatur ist _ fünf Grad gesunken, von 15 auf 10 Grad.", "to fall by (an amount)"],
+  ["auf", "AKK", "Die Temperatur ist um fünf Grad gesunken, von 15 _ 10 Grad.", "to fall to (a level)"]]],
+["v","sorgen",[["für", "AKK", "Die Musiker sorgen _ gute Stimmung.", "to provide / ensure sth"]]],
+["v","sich sorgen",[["um", "AKK", "Sie sorgt sich _ ihren kranken Vater.", "to worry about sb / sth"]]],
+["v","sprechen",[["mit", "DAT", "Ich muss dringend _ dem Arzt über meine Werte sprechen.", "to speak to sb"],
+  ["von", "DAT", "Oma spricht oft _ ihrer Kindheit.", "to talk of / about sth"],
+  ["über", "AKK", "Ich muss dringend mit dem Arzt _ meine Werte sprechen.", "to speak about sth"]]],
+["v","stammen",[["aus", "DAT", "Dieses Bild stammt _ dem 18. Jahrhundert.", "to come / date from sth"]]],
+["v","staunen",[["über", "AKK", "Die Besucher staunen _ den riesigen Saal.", "to be amazed at sth"]]],
+["v","steigen",[["um", "AKK", "Die Miete steigt _ 50 Euro, von 600 auf 650 Euro.", "to rise by (an amount)"],
+  ["auf", "AKK", "Die Miete steigt um 50 Euro, von 600 _ 650 Euro.", "to rise to (a level)"]]],
+["v","sterben",[["an", "DAT", "Er ist _ einer schweren Krankheit gestorben.", "to die of sth", null, "Your sheet marks the Akkusativ here; sterben an takes the Dativ (an einer Krankheit)."]]],
+["v","stimmen",[["für", "AKK", "30 Abgeordnete stimmten _ den Antrag und nur zwei dagegen.", "to vote for sb / sth"],
+  ["gegen", "AKK", "Nur zwei Abgeordnete stimmten _ den Antrag, alle anderen dafür.", "to vote against sb / sth"]]],
+["v","sich streiten",[["mit", "DAT", "Er streitet sich _ seinem Nachbarn über den Gartenzaun.", "to argue with sb"],
+  ["über", "AKK", "Er streitet sich mit seinem Nachbarn _ den Gartenzaun.", "to argue about sth", null, null, ["um"]]]],
+["v","suchen",[["nach", "DAT", "Die Polizei sucht _ dem Täter.", "to search for sb / sth"]]],
+["v","sich täuschen",[["in", "DAT", "Ich habe mich leider _ meinem Freund getäuscht.", "to be wrong about sb"]]],
+["v","teilnehmen",[["an", "DAT", "Wie viele Personen nehmen _ dem Kurs teil?", "to take part in sth"]]],
+["v","telefonieren",[["mit", "DAT", "Sie telefoniert jeden Abend _ ihrer Mutter.", "to talk on the phone with sb"]]],
+["v","träumen",[["von", "DAT", "Er träumt _ einem eigenen Haus.", "to dream of sth"]]],
+["v","überreden",[["zu", "DAT", "Sie hat mich _ einem Ausflug überredet.", "to persuade sb to do sth"]]],
+["v","übersetzen",[["aus", "DAT", "Sie übersetzt den Roman _ dem Englischen ins Deutsche.", "to translate from (a language)"],
+  ["in", "AKK", "Sie übersetzt den Roman aus dem Englischen _ Deutsche.", "to translate into (a language)", "ins"]]],
+["v","überzeugen",[["von", "DAT", "Er konnte uns _ seinem Plan überzeugen.", "to convince sb of sth"]]],
+["v","sich umstellen",[["auf", "AKK", "Der Körper muss sich erst _ die neue Zeitzone umstellen.", "to adjust / switch to sth"]]],
+["v","sich einstellen",[["auf", "AKK", "Stellen Sie sich _ lange Wartezeiten ein.", "to prepare yourself for sth"]]],
+["v","sich unterhalten",[["mit", "DAT", "Ich habe mich lange _ der Nachbarin über den Garten unterhalten.", "to chat with sb"],
+  ["über", "AKK", "Ich habe mich lange mit der Nachbarin _ den Garten unterhalten.", "to chat about sth"]]],
+["v","sich unterscheiden",[["von", "DAT", "Er unterscheidet sich kaum _ seinem Zwillingsbruder.", "to differ from sb / sth"],
+  ["in", "DAT", "Die beiden Modelle unterscheiden sich nur _ der Farbe.", "to differ in sth"],
+  ["durch", "AKK", "Das Instrument unterscheidet sich _ seinen warmen Klang von anderen.", "to be distinguished by sth"]]],
+["v","verbergen",[["vor", "DAT", "Sie verbirgt ihre Tränen _ den Kindern.", "to hide sth from sb"]]],
+["v","verheimlichen",[["vor", "DAT", "Er wollte die schlechte Note _ seinen Eltern verheimlichen.", "to keep sth secret from sb"]]],
+["v","verbinden",[["mit", "DAT", "Eine Brücke verbindet die Insel _ dem Festland.", "to connect with sth"]]],
+["v","verfügen",[["über", "AKK", "Das Hotel verfügt _ einen eigenen Strand.", "to have / have at your disposal"]]],
+["v","verklagen",[["auf", "AKK", "Sie verklagt die Firma _ hohen Schadenersatz.", "to sue sb for sth"]]],
+["v","sich verlassen",[["auf", "AKK", "Paul ist zuverlässig, man kann sich immer _ ihn verlassen.", "to rely on sb / sth"]]],
+["v","verleiten",[["zu", "DAT", "Die Werbung verleitet viele _ unnötigen Käufen.", "to tempt sb into sth"]]],
+["v","sich verlieben",[["in", "AKK", "Er hat sich _ seine Kollegin verliebt.", "to fall in love with sb"]]],
+["v","verstehen",[["unter", "DAT", "Was verstehst du _ dem Begriff „Heimat“?", "to understand sth by (a term)"]]],
+["v","verstoßen",[["gegen", "AKK", "Wer hier parkt, verstößt _ das Gesetz.", "to violate (a rule)"]]],
+["v","sich vertiefen",[["in", "AKK", "Sie hat sich ganz _ ihren Roman vertieft.", "to become absorbed in sth"]]],
+["v","vertrauen",[["auf", "AKK", "Wir vertrauen _ deinen guten Geschmack.", "to trust in sb / sth"]]],
+["v","verzichten",[["auf", "AKK", "Im Januar verzichte ich _ jeden Alkohol.", "to do without sth"]]],
+["v","sich vorbereiten",[["auf", "AKK", "Sie bereitet sich _ den B2-Test vor.", "to prepare for sth"]]],
+["v","warnen",[["vor", "DAT", "Das Schild warnt _ dem Hund.", "to warn of / about sth"]]],
+["v","warten",[["auf", "AKK", "Wir warten seit einer Stunde _ den Bus.", "to wait for sb / sth"]]],
+["v","sich wehren",[["gegen", "AKK", "Er wehrt sich _ den falschen Vorwurf.", "to defend yourself against sth"]]],
+["v","werben",[["für", "AKK", "Der Schauspieler wirbt _ einen neuen Kaffee.", "to advertise sth"]]],
+["v","wissen",[["von", "DAT", "Ich weiß nichts _ einem neuen Termin.", "to know of / about sth"],
+  ["über", "AKK", "Der Museumsführer weiß viel _ den alten Künstler.", "to know (facts) about sth"]]],
+["v","sich wundern",[["über", "AKK", "Ich wundere mich _ seinen seltsamen Brief.", "to be surprised at sth"]]],
+["v","zählen",[["zu", "DAT", "Berlin zählt _ den beliebtesten Städten Europas.", "to be among / count as sth"]]],
+["v","zweifeln",[["an", "DAT", "Manchmal zweifle ich _ meinem Talent.", "to doubt sb / sth"]]],
+["v","zwingen",[["zu", "DAT", "Niemand kann dich _ einer Unterschrift zwingen.", "to force sb to do sth"]]]
+];
+// The eight handwritten sheets, column by column. "word:prepositions asked on that sheet"
+const SHEETS = [
+/* 1 */ "abbringen:von;sich abgeben:mit;abhalten:von;abhängen:von;sich abhärten:gegen;absehen:von;achten:auf;ändern:an;anfangen:mit;sich ängstigen:vor um;sich anpassen:an;anregen:zu;anrufen:bei;ansehen:als;antworten:auf;arbeiten:als bei an;sich ärgern:über;auffordern:zu;aufhören:mit;aufpassen:auf;abhängig sein:von;adressiert sein:an;anerkannt sein:als;angewiesen sein:auf;aufgeschlossen sein:gegenüber;beeindruckt sein:von;befreundet sein:mit;begeistert sein:von;bekannt sein:als bei für;beliebt sein:bei;bereit sein:zu;beschäftigt sein:mit;besorgt sein:um;beteiligt sein:an;beunruhigt sein:über;bewandert sein:auf in;blass sein:vor;böse sein:auf;charakteristisch sein:für;dankbar sein:für",
+/* 2 */ "sich aufregen:über;ausdrücken:in mit;sich auseinandersetzen:mit;ausgeben:für;ausgehen:von;aussehen:nach;sich aussprechen:gegen für mit;basieren:auf;sich bedanken:bei für;sich beeilen:mit;befördern:zu;sich befreien:von aus;beginnen:mit;sich beklagen:bei über;sich bemühen:um;berichten:über von;sich beschäftigen:mit;sich beschränken:auf;beschreiben:als;bestehen:aus auf in;eifersüchtig sein:auf;einverstanden sein:mit;entfernt sein:von;entscheidend sein:für;entsetzt sein:über;enttäuscht sein:von;erfahren sein:in;erfreut sein:über;erstaunt sein:über;fähig sein:zu;fertig sein:mit;frei sein:von;freundlich sein:zu;froh sein:über;geeignet sein:für;geschickt sein:in;gespannt sein:auf;gewöhnt sein:an;glücklich sein:über;gut sein:zu in",
+/* 3 */ "sich bewerben:um;bezeichnen:als;bitten:um;sich beziehen:auf;bringen:zu;danken:für;denken:an;dienen:zu als;diskutieren:mit über;debattieren:mit über;sich eignen:für zu;einladen:zu;sich einigen:auf mit;sich entscheiden:für;sich entschließen:zu;sich entschuldigen:bei für;entstehen:aus;sich erholen:von;sich erinnern:an;erkennen:an;immun sein:gegen;interessiert sein:an;misstrauisch sein:gegenüber;müde sein:von;nachlässig sein:in;nett sein:zu;neugierig sein:auf;nützlich sein:für;reich sein:an;schädlich sein:für;schuld sein:an;stolz sein:auf;stumm sein:vor;traurig sein:über;überzeugt sein:von;unterteilt sein:in;verantwortlich sein:für;verärgert sein:über;verliebt sein:in;verrückt sein:nach",
+/* 4 */ "erklären:mit;sich erkundigen:bei nach;sich ernähren:von;ernennen:zu;erschrecken:vor;erwarten:von;erziehen:zu;fehlen:an;fliehen:vor;fordern:von;fragen:nach;sich freuen:auf über;sich fügen:in;führen:zu;sich fürchten:vor;gehen:um;gehören:zu;gelten:als;geraten:in;sich gewöhnen:an;verwandt sein:mit;verwundert sein:über;wichtig sein:für;wütend sein:auf über;zufrieden sein:mit;zurückhaltend sein:gegenüber;zuständig sein:für;allergisch sein:auf gegen;angenehm sein:für;angesehen sein:bei;anstrengend sein:für;angewiesen sein:auf;ärgerlich sein:für auf über;arm sein:an;aufgeschlossen sein:gegenüber;aufmerksam machen / werden:auf;begeistert sein:von;begierig sein:nach",
+/* 5 */ "glauben:an;gliedern:in;gratulieren:zu;halten:von;handeln:von;sich handeln:um;hoffen:auf;hören:von auf;(sich) informieren:über bei;sich interessieren:für;sich irren:in;kämpfen:für gegen um;klagen:über;kommen:zu;sich konzentrieren:auf;sich kümmern:um;lachen:über;leben:von;leiden:an unter;liegen:an;behilflich sein:bei;bereit sein:für zu;berühmt sein:für;beschäftigt sein:mit;besessen sein:von;besonders sein:an;besorgt sein:um über wegen;betroffen sein:von über;bezeichnend sein:für;blind sein:vor;böse sein:auf zu;ehrlich sein:zu gegenüber;freundlich sein:zu;froh sein:über;geduldig sein:mit;geeignet sein:für;gefährlich sein:für;genug sein:für;geschieden sein:von;getrennt sein:von;gierig sein:nach auf",
+/* 6 */ "machen:zu;mangeln:an;nachdenken:über;neigen:zu;sich orientieren:an;passen:zu;protestieren:gegen;sich rächen:an für;sich ranken:um;raten:zu;reagieren:auf;rechnen:mit;reden:mit über;sich richten:an;schimpfen:auf;riechen:nach;schmecken:nach;schreiben:an;sich schützen:vor;sehen:nach;gleichgültig sein:gegenüber;glücklich sein:über;höflich sein:zu;hungrig sein:nach auf;einverstanden sein:mit;empfänglich sein:für;empfindlich sein:gegen gegenüber;entsetzt sein:über;enttäuscht sein:von über;erfreut sein:über;erkrankt sein:an;erleichtert sein:über;fair sein:zu gegenüber;frech sein:zu;offen sein:für;passend sein:für zu;peinlich sein:für;reif sein:für;rot sein / werden:vor;sauer sein:auf",
+/* 7 */ "sich sehnen:nach;senken:um auf;sinken:um auf;sorgen:für;sich sorgen:um;sprechen:mit von über;stammen:aus;staunen:über;steigen:um auf;sterben:an;stimmen:für gegen;sich streiten:mit über;suchen:nach;sich täuschen:in;teilnehmen:an;telefonieren:mit;träumen:von;überreden:zu;übersetzen:aus in;überzeugen:von;sauer sein:auf;schädlich sein:für;schlecht sein:für;schlimm sein:für;schuld sein:an;schwer sein:für;schwierig sein:für;sicher sein:vor;starr sein:vor;streng sein:zu;süchtig sein:nach;tolerant sein:gegenüber;traurig sein:über;typisch sein:für;umgeben sein:von;verabredet sein:mit;verantwortlich sein:für;vereinbar sein:mit;kritisch sein:gegen gegenüber;lieb sein:zu",
+/* 8 */ "sich umstellen:auf;sich einstellen:auf;sich unterhalten:mit über;sich unterscheiden:von in durch;verbergen:vor;verheimlichen:vor;verbinden:mit;verfügen:über;verklagen:auf;sich verlassen:auf;verleiten:zu;sich verlieben:in;verstehen:unter;verstoßen:gegen;sich vertiefen:in;vertrauen:auf;verzichten:auf;sich vorbereiten:auf;warnen:vor;warten:auf;misstrauisch sein:gegenüber;müde sein:von;neidisch sein:auf;nett sein:zu;vergleichbar sein:mit;verheiratet sein:mit;verschieden sein:von;versessen sein:auf;verwickelt sein:in;voll sein:von mit;wild sein:auf;zornig sein:auf über;zufrieden sein:mit;sich wehren:gegen;werben:für;wissen:von über;sich wundern:über;zählen:zu;zweifeln:an;zwingen:zu"
+];
+
+/* ---------- reference tables ---------- */
+const CASE_NAME = { AKK: "Akkusativ", DAT: "Dativ", NOM: "Nominativ", GEN: "Genitiv" };
+const CASE_IN = {
+  akk: "AKK", akkusativ: "AKK", a: "AKK", acc: "AKK", accusative: "AKK",
+  dat: "DAT", dativ: "DAT", d: "DAT", dative: "DAT",
+  nom: "NOM", nominativ: "NOM", n: "NOM", nominative: "NOM",
+  gen: "GEN", genitiv: "GEN", g: "GEN", genitive: "GEN"
+};
+const OBJ = { AKK: "jemanden / etwas", DAT: "jemandem / etwas", GEN: "jemandes / einer Sache", NOM: "jemand / etwas" };
+const FIXED = { mit: "DAT", von: "DAT", zu: "DAT", bei: "DAT", aus: "DAT", nach: "DAT", "gegenüber": "DAT", "für": "AKK", durch: "AKK", um: "AKK", gegen: "AKK", wegen: "GEN" };
+const CONTR = { am: "an dem", ans: "an das", beim: "bei dem", im: "in dem", ins: "in das", vom: "von dem", zum: "zu dem", zur: "zu der", aufs: "auf das", "fürs": "für das", ums: "um das", "übers": "über das" };
+const ARTICLES = ["der", "die", "das", "dem", "den", "des"];
+const ALIAS = { fuer: "für", ueber: "über", gegenueber: "gegenüber", fuers: "fürs", uebers: "übers" };
+// German versions of the notes stored with some sentences
+const NOTE_DE = {
+  "Your sheet marks the Akkusativ here; gut in takes the Dativ (in diesem Fach).": "Auf deinem Blatt ist Akkusativ markiert, gut in steht aber mit Dativ (in diesem Fach).",
+  "gegenüber can also follow the noun or pronoun: mir gegenüber.": "gegenüber kann auch nach dem Nomen oder Pronomen stehen: mir gegenüber.",
+  "Your sheet says “von” as the main word here. It was read as “voll” (voll von / voll mit).": "Auf deinem Blatt steht hier „von“ als Hauptwort. Gemeint ist wohl „voll“ (voll von / voll mit).",
+  "Your sheet says “vor”. The fixed combination is fordern von + Dativ.": "Auf deinem Blatt steht „vor“. Die feste Verbindung ist fordern von + Dativ.",
+  "Your sheet marks the Dativ here; sich fügen in takes the Akkusativ (in sein Schicksal).": "Auf deinem Blatt ist Dativ markiert, sich fügen in steht aber mit Akkusativ (in sein Schicksal).",
+  "Your sheet marks the Dativ here; um always takes the Akkusativ (um einen Musiker).": "Auf deinem Blatt ist Dativ markiert, nach um steht aber immer der Akkusativ (um einen Musiker).",
+  "Your sheet says “über”. The fixed combination is kämpfen um + Akkusativ.": "Auf deinem Blatt steht „über“. Die feste Verbindung ist kämpfen um + Akkusativ.",
+  "Dativ = working on a text (as on your sheet). Writing to a person takes the Akkusativ: einen Brief an den Chef schreiben.": "Dativ = an einem Text arbeiten (wie auf deinem Blatt). An eine Person schreiben steht mit Akkusativ: einen Brief an den Chef schreiben.",
+  "Your sheet marks the Akkusativ here; nach always takes the Dativ (nach den Kindern).": "Auf deinem Blatt ist Akkusativ markiert, nach nach steht aber immer der Dativ (nach den Kindern).",
+  "Your sheet marks the Akkusativ here; sterben an takes the Dativ (an einer Krankheit).": "Auf deinem Blatt ist Akkusativ markiert, sterben an steht aber mit Dativ (an einer Krankheit)."
+};
+
+/* ---------- interface language: German, or English when "English" is on ---------- */
+const UI = {
+  english: ["Englisch", "English"], on: ["An", "On"], off: ["Aus", "Off"], theme: ["Ansicht", "Theme"],
+  light: ["Hell", "Light"], dark: ["Dunkel", "Dark"], layer: ["Ebene", "Layer"], l1: ["1 · Wort", "1 · Word"],
+  l2: ["2 · Satz", "2 · Sentence"], all: ["Alle", "All"],
+  page: ["Seite", "Page"],
+  check: ["Prüfen", "Check"], next: ["Weiter", "Next"], results: ["Zum Ergebnis", "See results"],
+  done: ["Runde beendet", "Round complete"], review: ["Noch einmal üben", "To review"],
+  retry: ["{n} wiederholen", "Retry {n}"], newRound: ["Neue Runde", "New round"],
+  noMistakes: ["Keine Fehler in dieser Runde.", "No mistakes this round."],
+  also: ["Außerdem", "Also"],
+  yours: ["Deine Antwort", "Your answer"], example: ["Beispiel", "Example"],
+  nGo: ["{n} Präpositionen gehören zu diesem Wort", "{n} prepositions go with this word"],
+  prepCase: ["Präposition und Kasus", "Preposition and case"],
+  correctN: ["richtig", "correct"], partialN: ["teilweise", "partly"], wrongN: ["falsch", "wrong"],
+  adjective: ["Adjektiv", "Adjective"], verb: ["Verb", "Verb"], pageN: ["Seite", "page"]
+};
+const en = () => S.hints === "on";
+const T = (k, n) => UI[k][en() ? 1 : 0].replace("{n}", n);
+const VERDICT = { ok: ["Richtig", "Correct"], partial: ["Teilweise richtig", "Partly correct"], wrong: ["Falsch", "Wrong"] };
+const BADGE = { ok: ["Richtig", "Correct"], partial: ["Teilweise", "Partly"], wrong: ["Falsch", "Wrong"], missing: ["Fehlt", "Missing"] };
+const L = pair2 => pair2[en() ? 1 : 0];
+// one explanation, always in German; the English version is added when English is on
+const M = (de, enText) => ({ de, en: enText });
+const sayHTML = m => `${esc(m.de)}${en() ? `<span class="en">${esc(m.en)}</span>` : ""}`;
+
+/* ---------- pages = the numbered sheets ---------- */
+const byWord = new Map(D.map((e, i) => [e[1], i]));
+// PAGES[n] = the rows of sheet n + 1: { ei: index in D, pis: prepositions asked there }
+const PAGES = SHEETS.map(s => s.split(";").map(r => {
+  const [w, ps] = r.split(":"), ei = byWord.get(w);
+  return { ei, pis: ps.split(" ").map(p => D[ei][2].findIndex(q => q[0] === p)) };
+}));
+const pageWith = (ei, pi) => PAGES.findIndex(pg => pg.some(r => r.ei === ei && r.pis.includes(pi)));
+
+/* ---------- helpers ---------- */
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const norm = s => (s || "").toLowerCase().replace(/[.,;:!?"'()+]/g, " ").replace(/\s+/g, " ").trim().split(" ").map(w => ALIAS[w] || w).join(" ");
+const plain = s => s.replace(/ä/g, "a").replace(/ö/g, "o").replace(/ü/g, "u").replace(/ß/g, "ss");
+const readCase = s => { const k = norm(s).replace(/\s/g, ""); return k ? (CASE_IN[k] || "?") : ""; };
+// "zum" -> "zu", "zu dem" -> "zu", "für" -> "für"
+const baseOf = t => {
+  if (CONTR[t]) return CONTR[t].split(" ")[0];
+  const w = t.split(" ");
+  if (w.length === 2 && ARTICLES.includes(w[1])) return w[0];
+  return t;
+};
+const entry = it => D[it.ei];
+const pair = it => D[it.ei][2][it.pi];
+const blankText = p => p[4] || p[0];
+const tag = c => `<span class="tag ${c}">${c}</span>`;
+const meaningOf = (e, p) => p[3] || "";
+const noteOf = p => p[5] ? M(NOTE_DE[p[5]] || p[5], p[5]) : null;
+
+function filledSentence(p) {
+  return esc(p[2]).replace("_", `<span class="filled ${p[1]}">${esc(blankText(p))}</span>`);
+}
+function patternHTML(e, p) {
+  const obj = p[0] === "als" ? "" : ` <span class="obj">(${esc(p[0])} ${OBJ[p[1]]})</span>`;
+  return `<span class="pattern">${esc(e[1])} <b>${esc(p[0])}</b> + ${tag(p[1])}</span>${obj}`;
+}
+
+/* Why this case? Rules for fixed combinations. */
+function caseWhy(e, p) {
+  const pr = p[0], c = p[1], w = e[1], cn = CASE_NAME[c];
+  if (pr === "als") return c === "NOM"
+    ? M("als steht im selben Kasus wie das Wort, auf das es sich bezieht. Hier ist das das Subjekt, also Nominativ.",
+        "als takes the same case as the word it refers to. Here it refers to the subject, so Nominativ.")
+    : M(`als steht im selben Kasus wie das Wort, auf das es sich bezieht. Bei ${w} ist das das Akkusativobjekt (jemanden als …), also Akkusativ.`,
+        `als takes the same case as the word it refers to. With ${w} that is the accusative object (jemanden als …), so Akkusativ.`);
+  if (FIXED[pr]) return FIXED[pr] === c
+    ? M(`Nach ${pr} steht immer der ${cn}. Hier gibt es nichts zu entscheiden.`, `${pr} always takes the ${cn}, so there is nothing to decide here.`)
+    : M(`Bei ${w} ${pr} steht der ${cn}.`, `${w} ${pr} takes the ${cn}.`);
+  if (pr === "über") return M("über kann Dativ oder Akkusativ haben. In festen Verbindungen mit Verben und Adjektiven steht aber immer der Akkusativ.",
+    "über can take Dativ or Akkusativ, but in fixed combinations with verbs and adjectives it always takes the Akkusativ.");
+  if (pr === "vor") return M("vor kann Dativ oder Akkusativ haben. In festen Verbindungen steht aber immer der Dativ.",
+    "vor can take Dativ or Akkusativ, but in fixed combinations it always takes the Dativ.");
+  if (pr === "auf") return c === "AKK"
+    ? M("auf kann Dativ oder Akkusativ haben. In festen Verbindungen steht meistens der Akkusativ.",
+        "auf can take Dativ or Akkusativ. In fixed combinations it usually takes the Akkusativ.")
+    : M(`auf kann Dativ oder Akkusativ haben. In festen Verbindungen steht meistens der Akkusativ, aber ${w} ist eine der Ausnahmen mit Dativ.`,
+        `auf can take Dativ or Akkusativ. In fixed combinations it is usually Akkusativ, but ${w} is one of the exceptions with the Dativ.`);
+  return M(`${pr} kann Dativ oder Akkusativ haben. In festen Verbindungen gilt die Wo-/Wohin-Regel nicht, deshalb lernt man den Kasus mit dem Wort: ${w} ${pr} + ${cn}.`,
+    `${pr} can take Dativ or Akkusativ. In fixed combinations the where / where-to rule does not apply, so the case is learned with the word: ${w} ${pr} + ${cn}.`);
+}
+
+/* ---------- grading ---------- */
+// Layer 2: one gap in a sentence
+function gradeSentence(it, t, cRaw) {
+  const e = entry(it), p = pair(it), b = blankText(p).toLowerCase(), base = p[0], alts = p[6] || [];
+  const why = [];
+  let pst;
+  if (!t) { pst = "wrong"; why.push(M("Keine Präposition eingegeben.", "No preposition entered.")); }
+  else if (t === b || alts.includes(t) || (p[2].includes("da_") && t === "da" + b)) {
+    pst = "ok";
+    if (alts.includes(t)) why.push(M(`${t} ist in diesem Satz auch richtig. Auf deinem Blatt steht ${b}.`, `${t} is also correct in this sentence. Your sheet uses ${b}.`));
+  }
+  else if (CONTR[b] && t === CONTR[b]) { pst = "ok"; why.push(M(`Richtig. In diesem Satz wird ${CONTR[b]} normalerweise zu ${b} zusammengezogen.`, `Correct. In this sentence ${CONTR[b]} is normally contracted to ${b}.`)); }
+  else if (CONTR[b] && t === base) { pst = "partial"; why.push(M(`Richtige Präposition, aber hier verschmilzt sie mit dem Artikel: ${b} = ${CONTR[b]}. Die Lücke steht für beide Wörter.`, `Right preposition, but here it merges with the article: ${b} = ${CONTR[b]}. The gap stands for both words.`)); }
+  else if (baseOf(t) === base) { pst = "partial"; why.push(M(`Richtige Präposition (${base}), aber in die Lücke passt nur „${b}“: Der Artikel steht schon im Satz.`, `Right preposition (${base}), but only “${b}” fits the gap: the article is already in the sentence.`)); }
+  else if (plain(t) === plain(b) || plain(baseOf(t)) === plain(base)) { pst = "partial"; why.push(M(`Richtige Präposition, aber achte auf die Schreibung: ${b}.`, `Right preposition, but check the spelling: ${b}.`)); }
+  else {
+    const other = e[2].find((q, k) => k !== it.pi && (q[0] === baseOf(t) || plain(q[0]) === plain(baseOf(t))));
+    if (other) {
+      pst = "partial";
+      const cmp = other[2].replace("_", blankText(other));
+      why.push(M(`${other[0]} passt auch zu ${e[1]} (${other[0]} + ${other[1]}), gehört aber an eine andere Stelle. Vergleiche: ${cmp}`,
+        `${other[0]} also goes with ${e[1]} (${other[0]} + ${other[1]}), but it fills a different slot. Compare: ${cmp}`));
+    } else {
+      pst = "wrong";
+      why.push(M(`„${t}“ passt nicht zu ${e[1]}. Die feste Verbindung ist ${e[1]} ${base}; man lernt sie zusammen mit dem Wort.`,
+        `“${t}” does not combine with ${e[1]}. The fixed combination is ${e[1]} ${base}, and it has to be learned together with the word.`));
+    }
+  }
+  const c = readCase(cRaw), cOk = c === p[1], cn = CASE_NAME[p[1]];
+  if (!c) why.push(M(`Kein Kasus eingegeben. Nach ${base} steht hier der ${cn}.`, `No case entered. ${base} here takes the ${cn}.`));
+  else if (c === "?") why.push(M(`„${cRaw.trim()}“ ist kein Kasus. Nach ${base} steht hier der ${cn}.`, `“${cRaw.trim()}” is not a case. ${base} here takes the ${cn}.`));
+  else if (!cOk) why.push(M(`Du hast ${c} geschrieben, aber nach ${base} steht hier der ${cn}.`, `You wrote ${c}, but ${base} here takes the ${cn}.`));
+  why.push(caseWhy(e, p));
+  const note = noteOf(p); if (note) why.push(note);
+
+  const st = pst === "ok" ? (cOk ? "ok" : "partial") : pst;
+  if (pst === "wrong" && cOk) why.splice(1, 0, M("Der Kasus war richtig.", "The case was right."));
+  return { st, prepSt: pst, caseOk: cOk, why };
+}
+
+// Layer 1: a word, all of its prepositions on this page
+function gradeWord(it, rows) {
+  const e = entry(it), pairs = it.pis.map(i => e[2][i]), used = new Set();
+  rows.forEach(r => { r.match = -1; r.how = ""; });
+  rows.forEach(r => {
+    if (!r.t) return;
+    const k = pairs.findIndex((q, qi) => !used.has(qi) && q[0] === baseOf(r.t));
+    if (k >= 0) { used.add(k); r.match = k; r.how = r.t === pairs[k][0] ? "exact" : "contracted"; }
+  });
+  rows.forEach(r => {
+    if (!r.t || r.match >= 0) return;
+    const k = pairs.findIndex((q, qi) => !used.has(qi) && plain(q[0]) === plain(baseOf(r.t)));
+    if (k >= 0) { used.add(k); r.match = k; r.how = "spelling"; }
+  });
+  const results = [];
+  rows.forEach(r => {
+    if (!r.t) return;
+    if (r.match < 0) {
+      const elsewhere = e[2].find((q, qi) => !it.pis.includes(qi) && (q[0] === baseOf(r.t) || plain(q[0]) === plain(baseOf(r.t))));
+      if (elsewhere) {
+        const n = pageWith(it.ei, e[2].indexOf(elsewhere)) + 1;
+        results.push({ st: "partial", row: r, why: [M(`${elsewhere[0]} + ${elsewhere[1]} passt auch zu ${e[1]}, steht aber auf Seite ${n}. Auf dieser Seite ist eine andere gefragt.`,
+          `${elsewhere[0]} + ${elsewhere[1]} also goes with ${e[1]}, but it is on page ${n}. This page asks for a different one.`)] });
+      } else results.push({ st: "wrong", row: r, why: [M(`„${r.t}“ passt nicht zu ${e[1]}.`, `“${r.t}” does not combine with ${e[1]}.`)] });
+      return;
+    }
+    const q = pairs[r.match], why = [];
+    const c = readCase(r.cRaw), cOk = c === q[1], cn = CASE_NAME[q[1]];
+    const st = r.how === "exact" && cOk ? "ok" : "partial";
+    if (r.how === "contracted") why.push(M(`„${r.t}“ ist ${CONTR[r.t] || r.t}. Die Präposition allein ist ${q[0]}.`, `“${r.t}” is ${CONTR[r.t] || r.t}. The preposition on its own is ${q[0]}.`));
+    if (r.how === "spelling") why.push(M(`Achte auf die Schreibung: ${q[0]}.`, `Check the spelling: ${q[0]}.`));
+    if (!c) why.push(M("Kein Kasus eingegeben.", "No case entered."));
+    else if (c === "?") why.push(M(`„${r.cRaw.trim()}“ ist kein Kasus.`, `“${r.cRaw.trim()}” is not a case.`));
+    else if (!cOk) why.push(M(`Du hast ${c} geschrieben, richtig ist ${cn}.`, `You wrote ${c}, but it is ${cn}.`));
+    why.push(caseWhy(e, q));
+    const note = noteOf(q); if (note) why.push(note);
+    results.push({ st, row: r, q, why });
+  });
+  pairs.forEach((q, qi) => {
+    if (used.has(qi)) return;
+    const why = [caseWhy(e, q)];
+    const note = noteOf(q); if (note) why.push(note);
+    results.push({ st: "missing", q, why });
+  });
+  const allOk = results.every(x => x.st === "ok");
+  const any = results.some(x => x.st === "ok" || x.st === "partial");
+  return { st: allOk ? "ok" : any ? "partial" : "wrong", results };
+}
+
+/* ---------- state ---------- */
+const S = { layer: "1", page: "all", hints: "on", deck: [], i: 0, log: [], last: null };
+
+// every question of one sheet; verbs and adjectives are mixed evenly, each in the order of the sheet
+function pageItems(n) {
+  const out = [];
+  ["v", "a"].forEach(type => {
+    const list = [];
+    PAGES[n].filter(r => D[r.ei][0] === type).forEach(r => {
+      if (S.layer === "2") r.pis.forEach(pi => list.push({ ei: r.ei, pi, page: n }));
+      else list.push({ ei: r.ei, pis: r.pis, page: n });
+    });
+    list.forEach((x, i) => out.push(Object.assign(x, { grp: n, frac: (i + 0.5) / list.length })));
+  });
+  return out.sort((a, b) => a.frac - b.frac);
+}
+// One sheet = its full list. "All" = sheets 1 to 8 in order; a word that repeats on a later sheet is asked only once.
+function items() {
+  if (S.page !== "all") return pageItems(+S.page - 1);
+  const seen = new Set();
+  return PAGES.flatMap((_, n) => pageItems(n)).filter(x => {
+    const keys = (x.pis || [x.pi]).map(pi => x.ei + "|" + pi), fresh = keys.some(k => !seen.has(k));
+    keys.forEach(k => seen.add(k));
+    return fresh;
+  });
+}
+// Shuffle a little: every question stays within 15 positions of its place, and inside its page group.
+const TOL = 15;
+function localShuffle(list) {
+  return list.map((x, i) => ({ x, k: i + Math.random() * TOL }))
+    .sort((a, b) => a.x.grp - b.x.grp || a.k - b.k)
+    .map(o => o.x);
+}
+function start(retry) {
+  Object.assign(S, { deck: retry ? retry.slice() : localShuffle(items()), i: 0, log: [], last: null });
+  render();
+}
+function next() { S.i++; S.last = null; render(); toCard(); }
+
+function progress() {
+  const total = S.deck.length, done = S.log.length;
+  $("bar").style.width = total ? (done / total * 100) + "%" : "0";
+  $("count").textContent = `${Math.min(S.i + 1, total)} / ${total}`;
+  const ok = S.log.filter(x => x.st === "ok").length, part = S.log.filter(x => x.st === "partial").length;
+  $("pts").textContent = `${ok} ${T("correctN")} · ${part} ${T("partialN")}`;
+}
+
+function head(it) {
+  const e = entry(it);
+  const ps = it.pi === undefined ? it.pis.map(i => e[2][i]) : [e[2][it.pi]];
+  const meaning = [...new Set(ps.map(p => meaningOf(e, p)).filter(Boolean))].join(" · ");
+  return `<div><div class="eyebrow">${T(e[0] === "a" ? "adjective" : "verb")} · ${T("pageN")} ${it.page + 1}</div>
+    <div class="word">${esc(e[1])}</div>${en() && meaning ? `<div class="hint">${esc(meaning)}</div>` : ""}</div>`;
+}
+const inAttrs = `autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"`;
+const whyList = why => `<ul class="why">${why.map(m => `<li>${sayHTML(m)}</li>`).join("")}</ul>`;
+const nextBtn = () => `<div class="actions"><button class="btn" id="next" type="button">${T(S.i + 1 < S.deck.length ? "next" : "results")}</button></div>`;
+const exHTML = p => `<div class="ex"><span class="exl">${T("example")}</span>${filledSentence(p)}</div>`;
+
+// phones: bring the question card to the top, so it stays visible above the keyboard
+const phone = window.matchMedia("(max-width: 600px), (max-height: 500px) and (pointer: coarse)");
+function toCard() {
+  if (phone.matches) window.scrollTo(0, $("stage").getBoundingClientRect().top + window.scrollY - 8);
+}
+function render() {
+  saveRound();
+  progress();
+  if (S.i >= S.deck.length) return renderEnd();
+  const it = S.deck[S.i];
+  S.layer === "1" ? renderWord(it) : renderSentence(it);
+}
+
+/* Enter moves to the next empty field, then submits */
+function wireForm(onCheck) {
+  const f = $("f");
+  if (!f) return;
+  f.addEventListener("submit", ev => { ev.preventDefault(); onCheck(); });
+  const ins = [...f.querySelectorAll("input")];
+  ins.forEach((el, i) => el.addEventListener("keydown", ev => {
+    if (ev.key !== "Enter") return;
+    const nxt = ins.slice(i + 1).find(x => !x.value.trim());
+    if (nxt) { ev.preventDefault(); nxt.focus(); }
+  }));
+  const first = ins.find(x => !x.value) || ins[0];
+  first && first.focus({ preventScroll: true });
+}
+function wireNext() {
+  const b = $("next");
+  if (b) { b.onclick = next; b.focus({ preventScroll: true }); }
+}
+// keep what was typed when the card is redrawn (e.g. after switching the language)
+function keepTyped() {
+  const v = {};
+  document.querySelectorAll("#f input:not([disabled])").forEach(x => { v[x.id] = x.value; });
+  return v;
+}
+
+/* the running round, as plain data */
+function roundState() {
+  return { layer: S.layer, page: S.page, deck: S.deck, i: S.last ? S.i + 1 : S.i, log: S.log, typed: S.last ? {} : keepTyped() };
+}
+function saveRound() { store.set("pt-round", JSON.stringify(roundState())); }
+
+/* ---------- Layer 1: word ---------- */
+function renderWord(it, typed = {}) {
+  const e = entry(it), n = it.pis.length, Ls = S.last;
+  const rowsHTML = Array.from({ length: n }, (_, i) => {
+    const r = Ls ? Ls.rows[i] : null;
+    let pc = "", cc = "";
+    if (Ls && r.t) {
+      const res = Ls.g.results.find(x => x.row === r);
+      pc = !res.q ? res.st : (r.how === "exact" ? "ok " + res.q[1] : "partial");
+      if (res.q) cc = readCase(r.cRaw) === res.q[1] ? "ok " + res.q[1] : "wrong";
+    }
+    const pv = r ? r.t0 : (typed["p" + i] || ""), cv = r ? r.cRaw : (typed["c" + i] || "");
+    return `<div class="in-row">
+      <input class="in prep ${pc}" id="p${i}" ${inAttrs} enterkeyhint="next" placeholder="Präposition" aria-label="Präposition ${i + 1}" value="${esc(pv)}" ${Ls ? "disabled" : ""}>
+      <span class="plus">+</span>
+      <input class="in case ${cc}" id="c${i}" ${inAttrs} enterkeyhint="${i === n - 1 ? "done" : "next"}" placeholder="Kasus" aria-label="Kasus ${i + 1}" value="${esc(cv)}" ${Ls ? "disabled" : ""}>
+    </div>`;
+  }).join("");
+  const q = n > 1 ? T("nGo", n) : T("prepCase");
+  $("stage").innerHTML = `${head(it)}
+    <form id="f" novalidate>
+      <div class="q">${q}</div>
+      ${rowsHTML}
+      ${Ls ? "" : `<div class="actions"><button class="btn" type="submit">${T("check")}</button></div>`}
+    </form>
+    ${Ls ? wordFeedback(it, Ls.g) : ""}`;
+  if (Ls) return wireNext();
+  wireForm(() => {
+    const rows = Array.from({ length: n }, (_, i) => ({ t0: $("p" + i).value.trim(), t: norm($("p" + i).value), cRaw: $("c" + i).value }));
+    if (!rows.some(r => r.t)) { $("p0").focus(); return; }
+    const g = gradeWord(it, rows);
+    S.last = { rows, g };
+    S.log.push({ it, st: g.st });
+    render(); toCard();
+  });
+}
+function wordFeedback(it, g) {
+  const e = entry(it);
+  const blocks = g.results.map(x => {
+    const yours = x.row ? `<span class="yours">${T("yours")}: <b>${esc(x.row.t0)}</b> + <b>${esc(x.row.cRaw.trim() || "–")}</b></span>` : "";
+    const pat = x.q ? patternHTML(e, x.q) : x.st === "partial" ? `<span class="pattern">${esc(e[1])} ${esc(x.row.t0)}</span>` : `<span class="pattern"><s>${esc(e[1])} ${esc(x.row.t0)}</s></span>`;
+    return `<div class="res ${x.st} ${x.st === "ok" ? x.q[1] : ""}">
+      <div class="res-head"><span class="badge">${L(BADGE[x.st])}</span>${pat}</div>
+      ${yours}
+      ${whyList(x.why)}
+      ${x.q ? exHTML(x.q) : ""}
+    </div>`;
+  }).join("");
+  const cases = [...new Set(it.pis.map(i => e[2][i][1]))]; // several cases: the verdict stays neutral
+  return `<div class="feedback">
+    <div class="verdict ${g.st} ${g.st === "ok" && cases.length === 1 ? cases[0] : ""}">${L(VERDICT[g.st])}</div>
+    ${blocks}
+    ${nextBtn()}
+  </div>`;
+}
+
+/* ---------- Layer 2: sentence ---------- */
+function renderSentence(it, typed = {}) {
+  const e = entry(it), p = pair(it), Ls = S.last;
+  const okCls = "ok " + p[1], pc = Ls ? (Ls.g.prepSt === "ok" ? okCls : Ls.g.prepSt) : "", cc = Ls ? (Ls.g.caseOk ? okCls : "wrong") : "";
+  const pv = Ls ? Ls.t0 : (typed.p0 || ""), cv = Ls ? Ls.cRaw : (typed.c0 || "");
+  const input = `<input class="in inline ${pc}" id="p0" ${inAttrs} enterkeyhint="next" placeholder="…" aria-label="Präposition" value="${esc(pv)}" ${Ls ? "disabled" : ""}>`;
+  const sentence = esc(p[2]).replace("_", input);
+  $("stage").innerHTML = `${head(it)}
+    <form id="f" novalidate>
+      <div class="sentence">${sentence}</div>
+      <div class="in-row"><span class="q">Kasus</span>
+        <input class="in case ${cc}" id="c0" ${inAttrs} enterkeyhint="done" placeholder="Kasus" aria-label="Kasus" value="${esc(cv)}" ${Ls ? "disabled" : ""}>
+      </div>
+      ${Ls ? "" : `<div class="actions"><button class="btn" type="submit">${T("check")}</button></div>`}
+    </form>
+    ${Ls ? sentenceFeedback(it, Ls.g) : ""}`;
+  if (Ls) return wireNext();
+  wireForm(() => {
+    const t0 = $("p0").value.trim(), cRaw = $("c0").value;
+    if (!t0) { $("p0").focus(); return; }
+    const g = gradeSentence(it, norm(t0), cRaw);
+    S.last = { t0, cRaw, g };
+    S.log.push({ it, st: g.st });
+    render(); toCard();
+  });
+}
+function sentenceFeedback(it, g) {
+  const e = entry(it), p = pair(it);
+  const oth = e[2].filter((_, k) => k !== it.pi);
+  const also = oth.length ? `<div class="small">${T("also")}: ${oth.map(o => `${esc(e[1])} <b>${esc(o[0])}</b> ${tag(o[1])}`).join(" · ")}</div>` : "";
+  return `<div class="feedback">
+    <div class="verdict ${g.st} ${g.st === "ok" ? p[1] : ""}">${L(VERDICT[g.st])}</div>
+    <div class="res ${g.st} ${g.st === "ok" ? p[1] : ""}">
+      <div class="res-head">${patternHTML(e, p)}</div>
+      <span class="yours">${T("yours")}: <b>${esc(S.last.t0)}</b> + <b>${esc(S.last.cRaw.trim() || "–")}</b></span>
+      ${whyList(g.why)}
+      ${exHTML(p)}
+    </div>
+    ${also}
+    ${nextBtn()}
+  </div>`;
+}
+
+/* ---------- end of round ---------- */
+function renderEnd() {
+  const total = S.deck.length;
+  const ok = S.log.filter(x => x.st === "ok").length, part = S.log.filter(x => x.st === "partial").length, bad = total - ok - part;
+  $("count").textContent = `${total} / ${total}`;
+  $("bar").style.width = "100%";
+  const review = S.log.filter(x => x.st !== "ok");
+  const list = review.map(x => {
+    const e = entry(x.it);
+    const ps = x.it.pi === undefined ? x.it.pis.map(i => e[2][i]) : [e[2][x.it.pi]];
+    return `<li><span>${esc(e[1])}</span><span>${ps.map(q => `${esc(q[0])} ${tag(q[1])}`).join(" · ")}</span></li>`;
+  }).join("");
+  $("stage").innerHTML = `<div><div class="eyebrow">${T("done")}</div>
+      <div class="score">${ok} / ${total}</div>
+      <div class="tally"><span class="ok">${ok} ${T("correctN")}</span><span class="partial">${part} ${T("partialN")}</span><span class="wrong">${bad} ${T("wrongN")}</span></div></div>
+    ${review.length ? `<div><div class="q">${T("review")}</div><ul class="missed">${list}</ul></div>` : `<div>${T("noMistakes")}</div>`}
+    <div class="actions">
+      ${review.length ? `<button class="btn" id="retry" type="button">${T("retry", review.length)}</button>` : ""}
+      <button class="btn ${review.length ? "ghost" : ""}" id="again" type="button">${T("newRound")}</button>
+    </div>`;
+  if ($("retry")) $("retry").onclick = () => start(review.map(x => x.it));
+  $("again").onclick = () => start();
+}
+
+/* ---------- controls ---------- */
+function bindSeg(id, key) {
+  const seg = $(id);
+  seg.querySelectorAll("button").forEach(b => b.onclick = () => {
+    seg.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    S[key] = b.dataset.v; start();
+  });
+}
+function setSeg(id, v) { $(id).querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x.dataset.v === v)); }
+function buildPageSeg() {
+  const opts = [{ id: "all", label: T("all") }, ...PAGES.map((_, n) => ({ id: String(n + 1), label: n + 1 }))];
+  $("seg-page").innerHTML = opts.map(o => `<button type="button" data-v="${o.id}" aria-pressed="${o.id === S.page}">${o.label}</button>`).join("");
+  bindSeg("seg-page", "page");
+}
+// static labels follow the language setting
+function applyUI() {
+  document.documentElement.lang = en() ? "en" : "de";
+  document.querySelectorAll("[data-t]").forEach(x => { x.textContent = T(x.dataset.t); });
+  buildPageSeg();
+}
+bindSeg("seg-layer", "layer");
+
+/* English and theme: display settings only, the round keeps going. Remembered in this browser. */
+const store = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } },
+                set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
+S.hints = store.get("pt-hints") || "on";
+setSeg("seg-hints", S.hints);
+applyUI();
+$("seg-hints").querySelectorAll("button").forEach(b => b.onclick = () => {
+  S.hints = b.dataset.v; setSeg("seg-hints", S.hints); store.set("pt-hints", S.hints);
+  const typed = keepTyped();
+  applyUI(); progress();
+  if (S.i >= S.deck.length) renderEnd();
+  else S.layer === "1" ? renderWord(S.deck[S.i], typed) : renderSentence(S.deck[S.i], typed);
+});
+function applyTheme(t) { document.documentElement.setAttribute("data-theme", t); document.querySelector('meta[name="theme-color"]').content = t === "dark" ? "#15131c" : "#f4f4f8"; setSeg("seg-theme", t); }
+const sysDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+applyTheme(store.get("pt-theme") || (sysDark ? "dark" : "light"));
+$("seg-theme").querySelectorAll("button").forEach(b => b.onclick = () => { applyTheme(b.dataset.v); store.set("pt-theme", b.dataset.v); });
+function restoreRound(d) {
+  if (!d || !Array.isArray(d.deck) || !d.deck.length || d.deck.some(x => !D[x.ei])) return false;
+  const { typed, layer, page, deck, i, log } = d;
+  Object.assign(S, { layer, page, deck, i, log, last: null });
+  setSeg("seg-layer", S.layer); buildPageSeg(); progress();
+  if (S.i >= S.deck.length) renderEnd();
+  else S.layer === "1" ? renderWord(S.deck[S.i], typed) : renderSentence(S.deck[S.i], typed);
+  return true;
+}
+// phones close background pages: an unfinished round is kept in this browser and continues where it was
+let saved = null;
+try { saved = JSON.parse(store.get("pt-round")); } catch (e) {}
+if (!saved || saved.i >= (saved.deck || []).length || !restoreRound(saved)) start();
+document.addEventListener("visibilitychange", () => { if (document.hidden) saveRound(); });
+window.addEventListener("pagehide", saveRound);
+// offline copy
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+</script>
+</body>
+</html>
